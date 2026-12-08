@@ -21,6 +21,14 @@ const TAG_COLOURS = {
   "clinical":         "#4a6660",
   "psycholinguistics":"#6a5a48",
   "perception":       "#4f5f6b",
+  // CV page tags (colours follow the PDF CV)
+  "ml/ai":            "#7c9a83",
+  "sustainability":   "#2f5d4a",
+  "research":         "#b8924f",
+  "product dev.":     "#7a6a58",
+  "policy":           "#5d6f86",
+  "teaching":         "#b9727b",
+  "leadership":       "#c4847a",
 };
 
 const DEFAULT_COLOURS = ["#7a6a58","#4a6670","#5a6b4f","#6b5a70","#70604a","#4a6660"];

@@ -1,3 +1,8 @@
+/* Handwriting font for headings. Use it anywhere by adding class="script",
+   e.g. <h2 class="script">My heading</h2>. To try another font, change the
+   family in this URL and in --script below. */
+@import url("https://fonts.googleapis.com/css2?family=Dawning+of+a+New+Day&display=swap");
+
 /* ─── Reset & Base ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -9,6 +14,7 @@
   --accent:     #66826e;   /* deep burgundy — a nod to old library bindings */
   --max-w:      560px;     /* narrower column = natural side margins */
   --serif:      "Times New Roman", Times, serif;
+  --script:     "Dawning of a New Day", cursive;
 }
 
 html { font-size: 15px; scroll-behavior: smooth; }
@@ -89,6 +95,19 @@ hr {
   border-top: 1px solid var(--rule);
   margin: 2rem 0;
 }
+
+/* ─── Handwriting headings (add class="script" to any heading) ─── */
+.script {
+  font-family: var(--script);
+  font-weight: normal;
+  font-style: normal;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+h1.script { font-size: 3.2rem; }
+h2.script { font-size: 2.3rem; }
+h3.script { font-size: 1.7rem; }
 
 /* ─── Section label ─────────────────────────────────────────────── */
 .section-label {
@@ -221,6 +240,235 @@ hr {
   margin-bottom: 0.85rem;
   border: 1px solid var(--rule);
   filter: sepia(8%) contrast(0.95);
+}
+
+/* ─── Supervisors ───────────────────────────────────────────────── */
+.supervisors { margin: 0 0 1.5rem; }
+.supervisors-label {
+  font-size: 0.8rem;
+  text-transform: lowercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.supervisors ul { list-style: none; }
+.supervisors li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.supervisors li:last-child { border-bottom: 1px solid var(--rule); }
+.supervisor-name { color: var(--ink); white-space: nowrap; }
+.supervisors li a { font-style: italic; font-size: 0.85rem; text-align: right; }
+
+@media (max-width: 500px) {
+  .supervisors li { flex-direction: column; gap: 0; }
+  .supervisors li a { text-align: left; }
+}
+
+/* ─── News ──────────────────────────────────────────────────────── */
+.news-item {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+}
+.news-item:first-child { border-top: none; padding-top: 0; }
+.news-item p { margin-bottom: 0; }
+
+/* Small thumbnails under the news text; click to open full size */
+.news-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.news-photos a { display: block; line-height: 0; }
+.news-photos img {
+  display: block;
+  height: 130px;
+  width: auto;
+  max-width: 230px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  filter: sepia(8%) contrast(0.97);
+  transition: filter 0.2s;
+}
+.news-photos a:hover img { filter: none; }
+
+/* ─── CV page ───────────────────────────────────────────────────── */
+.cv-header { text-align: center; margin-bottom: 1.5rem; }
+.cv-header .section-label { margin-bottom: 0.5rem; }
+.cv-name { font-size: 4rem; margin-bottom: 0.5rem; }
+.cv-tagline { color: var(--muted); font-style: italic; margin-bottom: 0.6rem; }
+.cv-contact { font-size: 0.85rem; }
+
+/* sticky jump-to links */
+.cv-jump {
+  position: sticky;
+  top: var(--header-h, 52px);
+  z-index: 5;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1rem;
+}
+.cv-jump a {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 0.15rem 0.65rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.cv-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.cv-jump a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.cv-section { padding-top: 1.75rem; scroll-margin-top: 110px; }
+.cv-section h2.script { margin: 0 0 1rem; }
+
+/* timeline */
+.timeline {
+  position: relative;
+  margin-left: 0.4rem;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--rule);
+}
+.cv-entry { position: relative; padding-bottom: 1.6rem; }
+.cv-entry:last-child { padding-bottom: 0.25rem; }
+.cv-entry::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 6px);
+  top: 0.2rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.cv-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.cv-entry.has-logo .cv-when,
+.cv-entry.has-logo .cv-title,
+.cv-entry.has-logo .cv-org { padding-right: 48px; }
+.cv-entry.current::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(102, 130, 110, 0.18); }
+.cv-when {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+.cv-title { margin: 0; font-size: 1.02rem; }
+.cv-org { font-style: italic; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.3rem; }
+.cv-tags { margin-bottom: 0.4rem; line-height: 1.9; }
+.cv-entry ul { margin: 0.2rem 0 0 1.1rem; font-size: 0.92rem; }
+.cv-entry li { margin-bottom: 0.25rem; }
+.cv-entry li::marker { color: var(--accent); }
+
+/* awards */
+.cv-awards { list-style: none; }
+.cv-awards li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0 0.45rem 1.4rem;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  font-size: 0.95rem;
+}
+.cv-awards li:last-child { border-bottom: 1px solid var(--rule); }
+.cv-awards li::before { content: "✦"; position: absolute; left: 0.2rem; color: var(--accent); font-size: 0.8rem; top: 0.55rem; }
+.cv-awards span { color: var(--muted); font-style: italic; font-size: 0.85rem; text-align: right; }
+
+/* publications */
+.cv-works { list-style: none; }
+.cv-works li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 3.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.cv-works li:last-child { border-bottom: 1px solid var(--rule); }
+.cv-works .year {
+  position: absolute;
+  left: 0;
+  top: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.cv-works em { display: block; margin: 0.15rem 0 0.3rem; color: var(--ink); }
+.cv-works em a { color: var(--ink); }
+.cv-works em a:hover { color: var(--accent); }
+.venue {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 0.05rem 0.55rem;
+  margin: 0 0.3rem 0.2rem 0;
+}
+
+/* skills */
+.cv-skill-head {
+  font-size: 0.8rem;
+  font-weight: normal;
+  text-transform: lowercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 1rem 0 0.4rem;
+}
+.chips { line-height: 2.1; }
+.chips span {
+  display: inline-block;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  padding: 0.15rem 0.65rem;
+  margin: 0 0.25rem 0.2rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: #fff;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.chips span:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.cv-top { text-align: center; margin-top: 2.5rem; font-size: 0.85rem; }
+
+/* gentle fade-in while scrolling (only when JS is on) */
+.js-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 500px) {
+  .cv-name { font-size: 3.2rem; }
+  .cv-awards li { flex-direction: column; gap: 0; }
+  .cv-awards span { text-align: left; }
 }
 
 /* ─── Footer ────────────────────────────────────────────────────── */

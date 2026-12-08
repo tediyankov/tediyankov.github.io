@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV · Tedi Yankov</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16x16.png">
+  <link rel="manifest" href="assets/icon/site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a class="nav-name" href="index.html">🦉 Tedi Yankov</a>
+      <a href="index.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">CV</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main class="cv">
+
+    <!--
+      ════════════════════════════════════════════════════════════════
+      HOW TO EDIT THIS CV
+      ════════════════════════════════════════════════════════════════
+      Every job, degree, role etc. is one <article class="cv-entry"> block.
+      To add one, copy an existing block and change the text. Template:
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Jan 2027 – Present</p>
+          <h3 class="cv-title">Job title</h3>
+          <p class="cv-org">Organisation · City, Country</p>
+          <p class="cv-tags"><span class="tag">Research</span></p>
+          <ul>
+            <li>What you did, with <strong>bold</strong> highlights.</li>
+          </ul>
+        </article>
+
+      - Add class="cv-entry current" to give it a filled dot (ongoing roles).
+      - Add data-logo="website.org" to the <article> to show that organisation's
+        small logo (e.g. data-logo="ox.ac.uk"). You can also give a path to your
+        own image instead, e.g. data-logo="assets/img/logos/my-logo.png".
+      - Tags and the <ul> list are optional; delete them if not needed.
+      - Tag colours are set in assets/js/nav.js (TAG_COLOURS).
+      - Newest entries go at the top of each section.
+      - To add a whole new section, copy a <section class="cv-section"> block,
+        give it a new id, and add a matching link to the <nav class="cv-jump">.
+    -->
+
+    <!-- ── Header ──────────────────────────────────────────────────── -->
+    <div class="cv-header">
+      <h1 class="script cv-name">Curriculum Vitae</h1>
+      <p class="cv-tagline">
+        DPhil student in AI for the Environment, University of Oxford.
+        Computer vision &amp; graph ML for marine ecology and conservation.
+      </p>
+    </div>
+
+    <!-- ── Jump-to links (stick under the top bar while scrolling) ────── -->
+    <nav class="cv-jump" aria-label="CV sections">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#awards">Awards</a>
+      <a href="#works">Works</a>
+      <a href="#skills">Skills</a>
+    </nav>
+
+    <!-- ══ EDUCATION ═══════════════════════════════════════════════ -->
+    <section class="cv-section" id="education">
+      <h2 class="script">Education</h2>
+      <div class="timeline">
+
+        <article data-logo="ox.ac.uk" class="cv-entry current">
+          <p class="cv-when">Oct 2025 – Present</p>
+          <h3 class="cv-title">DPhil, AI for the Environment</h3>
+          <p class="cv-org">University of Oxford · Oxford, UK</p>
+          <ul>
+            <li>Fully funded by the <strong>Intelligent Earth UKRI CDT in AI for the Environment</strong> scholarship.</li>
+            <li>Supervised by <strong>Prof. Andrew Zisserman</strong>, <strong>Prof. Cait Newport</strong>,
+              <strong>Prof. Tim Guilford</strong> and <strong>Dr Xiaowen Dong</strong> across the Departments of Biology and Engineering.</li>
+            <li>Developing and applying <strong>computer vision</strong> and <strong>deep learning</strong> methods for
+              <strong>marine ecology and conservation</strong>.</li>
+            <li>Courses in advanced ML / deep learning and computer vision, time series and signal processing,
+              environmental data analysis, climate physics, remote sensing, statistical inference and software engineering.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Oct 2023 – Aug 2024</p>
+          <h3 class="cv-title">MSc, Social Data Science</h3>
+          <p class="cv-org">University of Oxford · Oxford, UK</p>
+          <ul>
+            <li>Thesis <strong>developing a novel NLP algorithm</strong> for computational narrative extraction, using an
+              ensemble of LLMs and signed Leiden community detection (outperformed existing CNE models on accuracy &amp; recall).</li>
+            <li>Courses in Python, analytical statistics, machine learning, network science, data analytics at scale,
+              fairness and AI ethics.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ucl.ac.uk" class="cv-entry">
+          <p class="cv-when">Sep 2020 – May 2023</p>
+          <h3 class="cv-title">BSc, Politics and International Relations with Data Science (First Class)</h3>
+          <p class="cv-org">University College London · London, UK</p>
+          <ul>
+            <li>Dissertation on the predictive capacity of the <strong>gravity model</strong> for forecasting transnational
+              migration flows (correlations up to 0.9 between actual and predicted flows).</li>
+            <li>Courses in R, causal / statistical inference, measurement, quantitative data analysis, migration,
+              democracy, public policy and ethics.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══ EXPERIENCE ══════════════════════════════════════════════ -->
+    <section class="cv-section" id="experience">
+      <h2 class="script">Experience</h2>
+      <div class="timeline">
+
+        <article data-logo="worlddata.io" class="cv-entry current">
+          <p class="cv-when">Jun 2022 – Present</p>
+          <h3 class="cv-title">Data Scientist</h3>
+          <p class="cv-org">World Data Lab · Remote</p>
+          <p class="cv-tags"><span class="tag">ML/AI</span><span class="tag">Sustainability</span><span class="tag">Research</span><span class="tag">Product Dev.</span></p>
+          <ul>
+            <li>Lead on projects <strong>measuring</strong> and <strong>modelling</strong> climate change, biodiversity,
+              spending and demography with ML.</li>
+            <li>Turning data into <strong>decision-driving insights</strong> for public (IOM, GIZ, Internet Society) and
+              private (Mastercard, L'Oréal, Colgate) sector stakeholders.</li>
+            <li><strong>Secured a €100K grant</strong> to build an algorithm for scope 1–3
+              <strong>emissions efficiency optimisation</strong>.</li>
+            <li>Led the <strong>COP27 launch campaign</strong> of the <strong>World Emissions Clock</strong>.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Jul 2024 – Oct 2025</p>
+          <h3 class="cv-title">Research Assistant</h3>
+          <p class="cv-org">Oxford Internet Institute · Oxford, UK</p>
+          <p class="cv-tags"><span class="tag">ML/AI</span><span class="tag">Research</span></p>
+          <ul>
+            <li>Built a <strong>novel benchmark</strong> for NLP algorithmic narrative extraction.</li>
+            <li>Built an efficient <strong>web scraper</strong> to curate unstructured news article data.</li>
+            <li>Ran <strong>extensive model evaluation</strong>, probing for discriminability, human mimicry and hallucinations.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ucl.ac.uk" class="cv-entry">
+          <p class="cv-when">May 2021 – Sep 2023</p>
+          <h3 class="cv-title">Research Assistant</h3>
+          <p class="cv-org">UCL Department of Political Science · London, UK</p>
+          <p class="cv-tags"><span class="tag">Research</span><span class="tag">Policy</span></p>
+          <ul>
+            <li>Mixed-methods data analysis on research projects in political science and international relations.</li>
+            <li>Engaged with <strong>refugee experiences in unsafe settings</strong> (e.g. Moria and Cox's Bazar camps),
+              <strong>handling sensitive data</strong> and prioritising <strong>safe research practices</strong>.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ime.bg" class="cv-entry">
+          <p class="cv-when">Jul 2021 – Sep 2021</p>
+          <h3 class="cv-title">Summer Intern, Data Research</h3>
+          <p class="cv-org">Institute for Market Economics · Sofia, Bulgaria</p>
+          <p class="cv-tags"><span class="tag">Research</span><span class="tag">Policy</span></p>
+          <ul>
+            <li>Synthesised reform plans submitted to the European Commission, refined a government &amp; tax database
+              for regional profiles, and analysed <strong>large-N EU funding data</strong>.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══ TEACHING ════════════════════════════════════════════════ -->
+    <section class="cv-section" id="teaching">
+      <h2 class="script">Teaching</h2>
+      <div class="timeline">
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Nov 2026</p>
+          <h3 class="cv-title">Teaching Assistant · Deep Learning for Biology</h3>
+          <p class="cv-org">University of Oxford · Oxford, UK</p>
+          <p class="cv-tags"><span class="tag">Teaching</span></p>
+        </article>
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Nov 2026</p>
+          <h3 class="cv-title">Teaching Assistant · Data Management &amp; Engineering</h3>
+          <p class="cv-org">University of Oxford · Oxford, UK</p>
+          <p class="cv-tags"><span class="tag">Teaching</span></p>
+        </article>
+
+        <article data-logo="ox.ac.uk" class="cv-entry">
+          <p class="cv-when">Oct 2026</p>
+          <h3 class="cv-title">Teaching Assistant · Intro to Machine Learning and Deep Learning</h3>
+          <p class="cv-org">University of Oxford · Oxford, UK</p>
+          <p class="cv-tags"><span class="tag">Teaching</span></p>
+        </article>
+
+        <article data-logo="climatechange.ai" class="cv-entry">
+          <p class="cv-when">Aug 2026</p>
+          <h3 class="cv-title">Tutorial Lead · AI for Oceans and Marine Systems</h3>
+          <p class="cv-org">Climate Change AI Virtual Summer School 2026</p>
+          <p class="cv-tags"><span class="tag">Sustainability</span><span class="tag">Teaching</span></p>
+          <ul>
+            <li>Invited to contribute a lecture and interactive Jupyter notebook tutorial.</li>
+            <li>Reaching <strong>16,000+ participants</strong> across <strong>175+ countries</strong>.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══ FELLOWSHIPS & LEADERSHIP ════════════════════════════════ -->
+    <section class="cv-section" id="leadership">
+      <h2 class="script">Fellowships &amp; Leadership</h2>
+      <div class="timeline">
+
+        <article data-logo="globalshapers.org" class="cv-entry current">
+          <p class="cv-when">Sep 2022 – Present</p>
+          <h3 class="cv-title">Global Shaper</h3>
+          <p class="cv-org">World Economic Forum · London, UK</p>
+          <p class="cv-tags"><span class="tag">Sustainability</span><span class="tag">Leadership</span></p>
+          <ul>
+            <li>Selected for the WEF Global Shapers community in recognition of leadership and social impact.</li>
+            <li>Leading projects on sustainability, AI and digital skills as <strong>Impact Officer</strong>.</li>
+          </ul>
+        </article>
+
+        <article data-logo="ucl.ac.uk" class="cv-entry">
+          <p class="cv-when">Apr 2022 – May 2023</p>
+          <h3 class="cv-title">Secretary &amp; Welfare Officer</h3>
+          <p class="cv-org">UCL United Nations Association · London, UK</p>
+          <p class="cv-tags"><span class="tag">Policy</span><span class="tag">Leadership</span></p>
+          <ul>
+            <li>Organised events bringing UCL students together with internationally renowned speakers.</li>
+            <li>Organised large-scale Model UN conferences on minority empowerment, working with UNHCR and recognised by
+              the UN Secretary-General's Youth Envoy and the Secretary-General of the IOM.</li>
+          </ul>
+        </article>
+
+        <article data-logo="millenniumfellows.org" class="cv-entry">
+          <p class="cv-when">Apr 2021 – Nov 2021</p>
+          <h3 class="cv-title">Millennium Fellow</h3>
+          <p class="cv-org">United Nations Academic Impact · London, UK</p>
+          <p class="cv-tags"><span class="tag">Sustainability</span><span class="tag">Leadership</span></p>
+          <ul>
+            <li>Chosen for a competitive fellowship (6% acceptance) from 25,500+ students.</li>
+            <li>Founded the <strong>Connected Scholars Program</strong>, a 7-week speaker series empowering youth action
+              towards the UN SDGs.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══ AWARDS ══════════════════════════════════════════════════ -->
+    <section class="cv-section" id="awards">
+      <h2 class="script">Awards</h2>
+      <ul class="cv-awards">
+        <li>Best Talk &amp; runner-up Best Poster <span>Intelligent Earth Conference, 2026</span></li>
+        <li>Dean's List for Outstanding Academic Achievement</li>
+        <li>Winner &amp; Team Leader <span>Microsoft AI for Good Hackathon</span></li>
+        <li>Wings of Hope Achievement Award</li>
+        <li>Owlypia TIC Challenge in Technology <span>Gold</span></li>
+        <li>UKMT Maths Competition <span>Gold &amp; Silver</span></li>
+      </ul>
+    </section>
+
+    <!-- ══ SELECTED WORKS ══════════════════════════════════════════
+         One <li> per paper. Wrap your name in <strong>, the title in <em>,
+         and put venues in <span class="venue">. Wrap the title in an <a>
+         if there's a link. -->
+    <section class="cv-section" id="works">
+      <h2 class="script">Selected Works</h2>
+      <ol class="cv-works">
+        <li>
+          <span class="year">2026</span>
+          <strong>Yankov, T.</strong>, Amini-Naieni, N., King, O., Zisserman, A., Newport, C.
+          <em><a href="https://openreview.net/forum?id=0CICqiCgvu">Marine Wildlife Individual Re-identification Using Deep Learning: A Component Variation Study with Picasso Triggerfish.</a></em>
+          <span class="venue">ECCV Marine Vision 2026</span><span class="venue">UKAIRS 2026</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <strong>Yankov, T.</strong>
+          <em><a href="https://www.climatechange.ai/papers/neurips2026/140">Monitoring Coastal Water Quality and Marine Ecosystem Change Using Satellite Remote Sensing and Machine Learning.</a></em>
+          <span class="venue">NeurIPS TCCML 2026</span><span class="venue">CCAI 2026</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <strong>Yankov, T.</strong>, Schuetze, S., Yeung, J., Dong, X.
+          <em>TM-GNN: a Factorised Temporal Multiplex Graph Neural Network for Dynamic Link Prediction.</em>
+          <span class="venue">Oxbridge Women in CS 2026</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <strong>Yankov, T.</strong>, Schuetze, S., Yeung, J., Dong, X., Guilford, T.
+          <em>Modelling Seabird Foraging Dynamics in the Celtic Seas Using Network-Based Machine Learning.</em>
+          <span class="venue">LACSC-TIES-EnviBayes-EnvrASA 2026</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <strong>Yankov, T.</strong>, Scarcerieau, S., Sibdari, S.
+          <em>Constructing and Mobilising an Emissions Efficiency Index for a Multi-Modal Shipping Network.</em>
+          <span class="venue">TSL INFORMS 2026</span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          Caballero Reina, J., Crespo Cuaresma, J., Fenz, K., Zellman, J., <strong>Yankov, T.</strong>, Taha, A.
+          <em>Gravity Models for Global Migration Flows: A Predictive Evaluation.</em>
+          <span class="venue">Popul Res Policy Rev 43, 29</span>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          Kharas, H., Fengler, W., Sheoraj, R., Vashold, L., <strong>Yankov, T.</strong>
+          <em>Tracking Emissions by Country and Sector.</em>
+          <span class="venue">Brookings Institution</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ══ SKILLS ══════════════════════════════════════════════════
+         Each skill is one <span>. Add or remove freely. -->
+    <section class="cv-section" id="skills">
+      <h2 class="script">Skills</h2>
+
+      <h3 class="cv-skill-head">Languages</h3>
+      <p class="chips"><span>English</span><span>Bulgarian</span><span>French</span><span>Spanish</span><span>German</span></p>
+
+      <h3 class="cv-skill-head">Programming</h3>
+      <p class="chips"><span>Python</span><span>R</span><span>SQL</span><span>HTML</span><span>CSS</span></p>
+
+      <h3 class="cv-skill-head">Methods</h3>
+      <p class="chips">
+        <span>3D reconstruction</span><span>4D tracking</span><span>Multi-object tracking</span>
+        <span>Object detection</span><span>Instance segmentation</span>
+        <span>Individual re-identification</span><span>Metric learning</span>
+        <span>Explainability (Grad-CAM)</span><span>Graph neural networks</span>
+        <span>Temporal &amp; multiplex networks</span><span>Community detection</span>
+        <span>LLMs (fine-tuning, ICL, prompting)</span><span>NLP (NER, topic modelling)</span>
+        <span>Causal inference</span><span>Hypothesis testing</span><span>Regression &amp; tree-based models</span>
+        <span>Data curation &amp; pipelines</span><span>Data visualisation</span>
+      </p>
+
+      <h3 class="cv-skill-head">Models &amp; architectures</h3>
+      <p class="chips">
+        <span>CNNs</span><span>Vision transformers</span><span>Detection transformers</span>
+        <span>Vision foundation models</span><span>Segmentation foundation models</span>
+        <span>Self-supervised learning</span><span>LLMs</span>
+      </p>
+
+      <h3 class="cv-skill-head">Tools</h3>
+      <p class="chips">
+        <span>PyTorch</span><span>TensorFlow</span><span>HuggingFace</span><span>Transformers</span>
+        <span>scikit-learn</span><span>NumPy</span><span>Pandas</span><span>NetworkX</span><span>Matplotlib</span>
+        <span>tidyverse</span><span>data.table</span><span>Docker</span><span>GCP</span><span>GitHub</span>
+        <span>LaTeX</span><span>Figma</span><span>Notion</span>
+      </p>
+
+      <h3 class="cv-skill-head">Off the clock</h3>
+      <p class="chips"><span>🎨 Painting</span><span>📚 Reading</span><span>🐦 Bird-watching</span><span>🏊 Swimming</span><span>⛷️ Skiing</span></p>
+    </section>
+
+    <p class="cv-top"><a href="#">↑ back to top</a></p>
+
+  </main>
+
+  <footer>© 2026 Tedi Yankov</footer>
+
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/cv.js"></script>
+</body>
+</html>

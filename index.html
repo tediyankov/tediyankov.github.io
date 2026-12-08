@@ -7,7 +7,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="manifest" href="assets/icon/site.webmanifest">
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -17,6 +17,7 @@
       <a class="nav-name" href="index.html">🦉 Tedi Yankov</a>
       <a href="index.html">About</a>
       <a href="projects.html">Projects</a>
+      <a href="cv.html">CV</a>
       <a href="gallery.html">Gallery</a>
       <a href="blog.html">Blog</a>
     </nav>
@@ -49,16 +50,28 @@
       I'm a PhD student at the University of Oxford, where I work on computer
       vision and deep learning applications in marine ecology and conservation as part of the 
       <a href="https://intelligent-earth.ox.ac.uk/">Intelligent Earth UKRI 
-        CDT in AI for the Environment</a>. Under the supervision of Professor Andrew 
-        Zisserman (<a href="https://www.robots.ox.ac.uk/~vgg/">Visual Geometry Group</a>) and 
-        Dr Cait Newport (<a href="https://caitnewport.com">Animal Perception and 
-        Cognition Group</a>), I'm currently focused on deep learning methods for instance segmentation 
-        and individual re-identification of coral reef fish in complex underwater settings. 
-        I am also working with Professor Tim Guilford (<a href="https://www.oxnav.org">OxNav</a>) 
-        and Dr Xiaowen Dong (<a href="https://www.robots.ox.ac.uk/~parg/">Machine Learning Research Group</a>) 
-        on applying network science and graph machine learning to the study of seabird oceanic movement networks' resilience to climate change and 
-        anthropogenic stressors.  
+        CDT in AI for the Environment</a>. My research focuses on developing scalable computer 
+        vision and deep learning methods to identify and track individual animals in wild marine 
+        environments, using distinctive signatures in video, audio, and movement patterns. 
+        I aim to use these methods to better understand animal behaviour, from how fish navigate 
+        coral reefs to how seabirds coordinate foraging, while developing automated, 
+        non-invasive tools for marine biodiversity monitoring and conservation.
+
     </p>
+
+    <div class="supervisors">
+      <p class="supervisors-label">Supervised by</p>
+      <ul>
+        <li><span class="supervisor-name">Prof. Cait Newport</span>
+          <a href="https://caitnewport.com">Animal Perception and Cognition Group</a></li>
+        <li><span class="supervisor-name">Prof. Andrew Zisserman</span>
+          <a href="https://www.robots.ox.ac.uk/~vgg/">Visual Geometry Group</a></li>
+        <li><span class="supervisor-name">Prof. Tim Guilford</span>
+          <a href="https://www.oxnav.org">OxNav</a></li>
+        <li><span class="supervisor-name">Dr Xiaowen Dong</span>
+          <a href="https://www.robots.ox.ac.uk/~parg/">Machine Learning Research Group</a></li>
+      </ul>
+    </div>
 
     <img
       src="assets/img/logos.png"
@@ -71,23 +84,124 @@
     <h2>Get in touch!</h2>
 
     <p>
-      ✉️ <a href="mailto:jane@university.edu">teodor.yankov@new.ox.ac.uk</a><br />
+      ✉️ <a href="mailto:teodor.yankov@biology.ox.ac.uk">teodor.yankov@biology.ox.ac.uk</a><br />
       Department of Biology and Department of Engineering, <br />
       University of Oxford
     </p>
 
     <p>
-      <a href="assets/docs/Tedi_Yankov_CV_April_2026.pdf">CV (PDF)</a> &nbsp;·&nbsp;
+      <a href="cv.html">CV</a> &nbsp;·&nbsp;
       <a href="https://scholar.google.co.uk/citations?hl=en&user=w2GnJOwAAAAJ&view_op=list_works&gmla=AH8HC4zFJN5EZtvd4vV65d9IHNADPGrZILzrPsCtaq0913XEEyO4q9ugzzhPUBLwYUbluVe3FX6zmUhfQzq9r21fjq8UwFlU-KdsUQfcxEw_BnxN0sV4-CDQ1CqBleINCZ4_jZNs_uc">Google Scholar</a> &nbsp;·&nbsp;
       <a href="https://github.com/tediyankov">GitHub</a> &nbsp;·&nbsp;
-      <a href="www.linkedin.com/in/tedi-yankov-b726901a6">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/tedi-yankov-b726901a6/">LinkedIn</a>
     </p>
 
     <hr />
 
     <h2>News</h2>
-    <p><strong>Apr 2026</strong> — Paper accepted at the OxWoCS 2026 for oral presentation!</p>
-    <p><strong>Feb 2026</strong> — Paper accepted at the INFORMS TSL 2026! See you at MIT!</p>
+
+    <!--
+      HOW TO ADD NEWS
+      ───────────────
+      Copy a <div class="news-item"> block to the top of the list.
+      Photos are optional. Put them in assets/img/news/, then add a
+      <div class="news-photos"> block with one <a><img></a> per photo.
+      They show as small thumbnails; clicking one opens it full size.
+    -->
+
+    <div class="news-list">
+
+      <div class="news-item">
+        <p><strong>Nov 2026</strong> — Submission accepted to the NeurIPS 2026
+          Tackling Climate Change with ML (TCCML) workshop!
+          <a href="https://www.climatechange.ai/papers/neurips2026/140">Check it out</a>.</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Nov 2026</strong> — Selected for a spotlight talk at NeurIPS 2026 TCCML.</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Nov 2026</strong> — Presented a poster at the AI for Science Summit in Cambridge.</p>
+        <div class="news-photos">
+          <a href="assets/img/news/ai-for-science-summit-poster.jpg"><img src="assets/img/news/ai-for-science-summit-poster.jpg" alt="Tedi standing beside the triggerfish re-identification poster at the AI for Science Summit" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Oct 2026</strong> — Having finished my IE training year, I officially joined the
+          <a href="https://caitnewport.com">Animal Perception and Cognition Group (OxPAC)</a>,
+          <a href="https://www.robots.ox.ac.uk/~vgg/">Visual Geometry Group (VGG)</a>,
+          <a href="https://www.oxnav.org">OxNav</a> and the
+          <a href="https://www.robots.ox.ac.uk/~parg/">Machine Learning Research Group</a> as a DPhil student!</p>
+        <div class="news-photos">
+          <a href="assets/img/news/dphil-groups.jpg"><img src="assets/img/news/dphil-groups.jpg" alt="Group photo of nine people standing in front of a hedge" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Sep 2026</strong> — Paper accepted to the ECCV 2026 2nd Workshop on Marine Vision!
+          <a href="https://openreview.net/forum?id=0CICqiCgvu">Check it out</a>.</p>
+        <div class="news-photos">
+          <a href="assets/img/news/eccv2026-poster.jpg"><img src="assets/img/news/eccv2026-poster.jpg" alt="Tedi standing beside the triggerfish re-identification poster at ECCV 2026" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Sep 2026</strong> — Spent a lovely few weeks on Skomer setting up a camera trap
+          pilot study and helping collect data on Manx shearwater chicks!</p>
+        <div class="news-photos">
+          <a href="assets/img/news/skomer-camera-trap.jpg"><img src="assets/img/news/skomer-camera-trap.jpg" alt="Night-time camera trap frames of a Manx shearwater beside a burrow marker" loading="lazy" /></a>
+          <a href="assets/img/news/skomer-shearwater-chick.jpg"><img src="assets/img/news/skomer-shearwater-chick.jpg" alt="Tedi holding a Manx shearwater chick on a Skomer hillside" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Sep 2026</strong> — Won Best Talk and runner-up Best Poster at the
+          <a href="https://intelligent-earth.ox.ac.uk/">Intelligent Earth</a> conference in Oxford.</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Aug 2026</strong> — Selected to join the
+          <a href="https://cv4ecology.csail.mit.edu/editions/2027/students.html">2027 cohort</a> of the
+          Computer Vision for Ecology (CV4Ecology) Workshop, co-hosted by MIT CSAIL and the
+          Smithsonian Conservation Biology Institute. Heading for the States in January!</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Aug 2026</strong> — Paper accepted to the UK AI Research Symposium 2026 in Edinburgh!</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Aug 2026</strong> — Delivered a tutorial for the AI for Oceans and Marine Science module
+          at the Climate Change AI Virtual Summer School 2026.</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Jun 2026</strong> — Completed my first bit of fieldwork on Skomer Island, collecting data
+          on Manx shearwaters as part of my research with <a href="https://www.oxnav.org">OxNav</a>.</p>
+        <div class="news-photos">
+          <a href="assets/img/news/skomer-fieldwork-june.jpg"><img src="assets/img/news/skomer-fieldwork-june.jpg" alt="Tedi measuring an egg with callipers on a grassy Skomer hillside" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>May 2026</strong> — Gave a talk at the Oxford Mathematical Institute on using graph ML to
+          study seabird foraging, as part of the Oxbridge Womxn in Computer Science conference.</p>
+        <div class="news-photos">
+          <a href="assets/img/news/oxwocs-talk.jpg"><img src="assets/img/news/oxwocs-talk.jpg" alt="Tedi giving a talk in a lecture theatre, with a slide on temporal multiplex graphs" loading="lazy" /></a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Apr 2026</strong> — Paper accepted at the OxWoCS 2026 for oral presentation!</p>
+      </div>
+
+      <div class="news-item">
+        <p><strong>Feb 2026</strong> — Paper accepted at the INFORMS TSL 2026! See you at MIT!</p>
+      </div>
+
+    </div>
   </main>
 
   <footer>© 2025 Tedi Yankov</footer>
