@@ -10,7 +10,7 @@
   <link rel="manifest" href="assets/icon/site.webmanifest">
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body class="page-projects">
 
   <header>
     <nav>
@@ -31,106 +31,61 @@
       style="display: block; width: 50%; max-width: 50%; border-radius: 4px; margin: 0 auto 1rem;"
     />
 
-     <!-- ── Project ─────────────────────────────────────── -->
-    <div class="project">
-      <!-- Replace src with your own image: assets/img/project1.jpg -->
-      <img class="project-img" src="assets/img/trigger-id-summary.png" />
-      <p class="project-meta">2026 &nbsp;·&nbsp; Team lead</p>
-      <h3>Deep learning-based instance segmentation and individual re-identification of reef fish in the wild</h3>
-      <p>
-        I build an annotated dataset combining controlled laboratory footage and in 
-        situ imagery of Picasso triggerfish (Rhinecanthus aculeatus), labelled for 
-        detection and individual identity. I then implement and evaluate a deep 
-        learning pipeline for instance segmentation and individual re-identification, 
-        running optimisation experiments to test the effects of different object detection, 
-        representation learning and loss function choices on model performance.
-      </p>
-      <p>
-        <span class="tag">instance segmentation</span>
-        <span class="tag">individual re-id</span>
-        <span class="tag">computer vision</span>
-        <span class="tag">ecology</span>
-      </p>
-      <p><a href="#">Code →</a></p>
-    </div>
+    <div class="pcards">
+      <article class="pcard featured">
+        <a class="pcard-thumb" href="projects/marine-wildlife-reid/"><img src="assets/img/thumbs/reid.webp" alt="Three Picasso triggerfish with Grad-CAM attention maps underneath" loading="lazy" /></a>
+        <div class="pcard-body">
+          <p class="project-meta">2026 <span class="pcard-badge">ECCV 2026 workshop</span></p>
+          <h3><a href="projects/marine-wildlife-reid/">Deep learning-based instance segmentation and individual re-identification of reef fish in the wild</a></h3>
+          <p class="pcard-tldr">Which detector, backbone and loss best tell individual Picasso triggerfish apart, tested on lab, reef and controlled footage.</p>
+          <div class="pcard-tags"><span class="tag">instance segmentation</span><span class="tag">individual re-id</span><span class="tag">computer vision</span><span class="tag">ecology</span></div>
+          <div class="pcard-links"><a class="pill pill-main" href="projects/marine-wildlife-reid/">Project page</a><a class="pill" href="https://openreview.net/forum?id=0CICqiCgvu">Paper</a></div>
+        </div>
+      </article>
 
-    <!-- ── Project ─────────────────────────────────────── -->
-    <div class="project">
-      <!-- Replace src with your own image: assets/img/project1.jpg -->
-      <img class="project-img" src="assets/img/seabirds_summary.png" />
-      <p class="project-meta">2026 &nbsp;·&nbsp; Team lead</p>
-      <h3>Modelling Seabird Foraging Dynamics in the Celtic Seas Using Network-Based Machine Learning</h3>
-      <p>
-        Using 20 years of GPS tracking data from Manx Shearwaters, I construct temporal 
-        movement networks and apply graph-based machine learning models to predict foraging connections 
-        between marine sites. I test whether these methods outperform traditional models and whether 
-        environmental variables improve predictions. Using the best model, I assess system resilience and 
-        identify key foraging sites, evaluating their protection under existing MPAs.
-      </p>
-      <p>
-        <span class="tag">graph ML</span>
-        <span class="tag">network science</span>
-        <span class="tag">ecology</span>
-        <span class="tag">conservation</span>
-      </p>
-      <p><a href="#">Code →</a></p>
-    </div>
+      <article class="pcard">
+        <div class="pcard-thumb"><img src="assets/img/thumbs/seabirds.webp" alt="Maps of Manx shearwater GPS tracks and foraging networks" loading="lazy" /></div>
+        <div class="pcard-body">
+          <p class="project-meta">2026</p>
+          <h3>Modelling Seabird Foraging Dynamics in the Celtic Seas Using Network-Based Machine Learning</h3>
+          <p class="pcard-tldr">Graph ML on two decades of Manx shearwater GPS tracks to predict foraging links between marine sites and find the ones that matter most for protection.</p>
+          <div class="pcard-tags"><span class="tag">graph ML</span><span class="tag">network science</span><span class="tag">ecology</span><span class="tag">conservation</span></div>
+          <div class="pcard-links"><span class="pill pill-off" title="Coming soon">Code</span></div>
+        </div>
+      </article>
 
-    <!-- ── Project ─────────────────────────────────────── -->
-    <div class="project">
-      <!-- Replace src with your own image: assets/img/project1.jpg -->
-      <img class="project-img" src="assets/img/sharkvision_summary.png" />
-      <p class="project-meta">2026 &nbsp;·&nbsp; Team lead</p>
-      <h3>SharkVision: Deep Learning for Shark Species Classification</h3>
-      <p>
-        We implement three deep learning computer vision pipelines for processing 
-        Baited Remote Underwater Video Systems (BRUVS) videos to detect
-        sharks and classify them into one of four target species.
-      </p>
-      <p>
-        <span class="tag">species classification</span>
-        <span class="tag">computer vision</span>
-        <span class="tag">ecology</span>
-      </p>
-      <p><a href="https://github.com/tediyankov/iecdt-shark-id">Code →</a></p>
-    </div>
+      <article class="pcard">
+        <a class="pcard-thumb" href="https://github.com/tediyankov/iecdt-shark-id"><img src="assets/img/thumbs/sharkvision.webp" alt="A whitetip reef shark in baited remote underwater video" loading="lazy" /></a>
+        <div class="pcard-body">
+          <p class="project-meta">2026</p>
+          <h3><a href="https://github.com/tediyankov/iecdt-shark-id">SharkVision: Deep Learning for Shark Species Classification</a></h3>
+          <p class="pcard-tldr">Detecting sharks in baited remote underwater video and classifying them into four target species.</p>
+          <div class="pcard-tags"><span class="tag">species classification</span><span class="tag">computer vision</span><span class="tag">ecology</span></div>
+          <div class="pcard-links"><a class="pill pill-main" href="https://github.com/tediyankov/iecdt-shark-id">Code</a></div>
+        </div>
+      </article>
 
-    <!-- ── Project ─────────────────────────────────────── -->
-    <div class="project">
-      <!-- Replace src with your own image: assets/img/project1.jpg -->
-      <img class="project-img" src="assets/img/tm_gnn_summary.png" />
-      <p class="project-meta">2026 &nbsp;·&nbsp; Team lead</p>
-      <h3>TM-GNN: a Factorised Temporal Multiplex Graph Neural Network for Dynamic Link Prediction</h3>
-      <p>
-        We introduce a factorised temporal multiplex graph neural network (TM-GNN) architecture
-        for dynamic link prediction in temporal multiplex networks, which we apply to a seabird movement network
-        to predict foraging connections between marine sites and identify key sites for conservation.
-      </p>
-      <p>
-        <span class="tag">graph ML</span>
-        <span class="tag">network science</span>
-      </p>
-      <p><a href="#">Code →</a></p>
-    </div>
+      <article class="pcard">
+        <div class="pcard-thumb"><img src="assets/img/thumbs/tmgnn.webp" alt="Node discovery stage of the seabird foraging network pipeline" loading="lazy" /></div>
+        <div class="pcard-body">
+          <p class="project-meta">2026</p>
+          <h3>TM-GNN: a Factorised Temporal Multiplex Graph Neural Network for Dynamic Link Prediction</h3>
+          <p class="pcard-tldr">A temporal multiplex GNN for dynamic link prediction, applied to seabird movement networks to flag key foraging sites.</p>
+          <div class="pcard-tags"><span class="tag">graph ML</span><span class="tag">network science</span></div>
+          <div class="pcard-links"><span class="pill pill-off" title="Coming soon">Code</span></div>
+        </div>
+      </article>
 
-    <!-- ── Project ─────────────────────────────────────── -->
-    <div class="project">
-      <!-- Replace src with your own image: assets/img/project1.jpg -->
-      <img class="project-img" src="assets/img/cheetahmotion_summary.png" />
-      <p class="project-meta">2026 &nbsp;·&nbsp;</p>
-      <h3>CheetahMotion: 3D Cheetah Motion Reconstruction from Multi-View Images</h3>
-      <p>
-        Using a labelled 3D pose estimation dataset of cheetahs in the wild, 
-        we implement three pipelines using direct linear triangulation, 
-        optimisation and a simple multi layer perceptron to reconstruct 
-        3D cheetah motion from multi-view videos.
-      </p>
-      <p>
-        <span class="tag">3D motion</span>
-        <span class="tag">computer vision</span>
-        <span class="tag">ecology</span>
-      </p>
-      <p><a href="https://github.com/tediyankov/cheetah-motion">Code →</a></p>
+      <article class="pcard">
+        <a class="pcard-thumb" href="https://github.com/tediyankov/cheetah-motion"><img src="assets/img/thumbs/cheetah.webp" alt="A cheetah sprinting across grassland" loading="lazy" /></a>
+        <div class="pcard-body">
+          <p class="project-meta">2026</p>
+          <h3><a href="https://github.com/tediyankov/cheetah-motion">CheetahMotion: 3D Cheetah Motion Reconstruction from Multi-View Images</a></h3>
+          <p class="pcard-tldr">Reconstructing 3D cheetah motion from multi-view video with triangulation, optimisation and a small MLP.</p>
+          <div class="pcard-tags"><span class="tag">3D motion</span><span class="tag">computer vision</span><span class="tag">ecology</span></div>
+          <div class="pcard-links"><a class="pill pill-main" href="https://github.com/tediyankov/cheetah-motion">Code</a></div>
+        </div>
+      </article>
     </div>
 
   </main>

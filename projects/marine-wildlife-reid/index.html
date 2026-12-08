@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Project page: Marine Wildlife Individual Re-identification (Picasso triggerfish).
+  Plain HTML/CSS/JS, no build step. Served at /projects/marine-wildlife-reid/.
+
+  Editing guide
+  - Text: edit directly below. Buttons: set href on the Code / Data links when they exist
+    (remove class "is-disabled" and aria-disabled).
+  - All numbers in the Results section are computed in the browser from static/data/results.json,
+    made by _build/build_data.py from the study CSVs.
+  - Game images + rounds: static/game/ (_build/extract_game_frames.py + build_game.py).
+  - Videos: static/videos/ (_build/make_clips.py). Fish cut-outs: _build/make_cutouts.py.
+    Method images: _build/make_method_imgs.py. Grad-CAM crops: static/images/gradcam/.
+  - _build/ starts with an underscore, so GitHub Pages does not publish it.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marine Wildlife Individual Re-identification | Tedi Yankov</title>
+  <meta name="description" content="A component variation study of deep learning pipelines for individual re-identification of Picasso triggerfish." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon/favicon-32x32.png" />
+  <link rel="stylesheet" href="static/css/page.css" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="../../index.html" class="home">Tedi Yankov</a>
+    <a href="../../projects.html">← Projects</a>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <header class="hero">
+    <img class="deco deco-hero-l" src="static/images/fish/photo-1.webp" alt="" aria-hidden="true" />
+    <img class="deco deco-hero-r" src="static/images/fish/fish-03.webp" alt="" aria-hidden="true" />
+
+    <h1>Marine Wildlife Individual Re-identification Using Deep Learning</h1>
+    <p class="subtitle">A Component Variation Study with Picasso Triggerfish</p>
+
+    <p class="authors">
+      <a href="../../index.html">Tedi Yankov</a>,
+      <span>Niki Amini-Naieni</span>,
+      <span>Oliver King</span>,
+      <a href="https://www.robots.ox.ac.uk/~az/">Andrew Zisserman</a>,
+      <a href="https://www.caitnewport.com/">Cait Newport</a>
+    </p>
+    <p class="affil">University of Oxford</p>
+    <p class="venue">ECCV 2026 Workshop on Marine Vision</p>
+
+    <div class="buttons">
+      <a class="btn" href="https://openreview.net/forum?id=0CICqiCgvu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper
+      </a>
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6" /></svg>Code
+      </a>
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>Data
+      </a>
+    </div>
+  </header>
+
+  <section class="banner">
+    <video src="static/videos/hero.mp4" poster="static/videos/hero.jpg" autoplay muted loop playsinline></video>
+  </section>
+
+  <!-- ── Game ─────────────────────────────────────────────── -->
+  <section class="section" id="game">
+    <img class="deco deco-game" src="static/images/fish/fish-09.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Same fish?</h2>
+    <p class="lead">Each round shows one Picasso triggerfish. Pick the photo of the same individual, taken at least ten seconds later. The others are different fish, often ones swimming right next to it.</p>
+
+    <div class="game" data-rounds="static/game/rounds.json">
+      <div class="game-bar"><span class="game-round"></span><span class="game-score"></span></div>
+      <div class="game-board">
+        <figure class="game-query"><img alt="Query fish" /><figcaption>This fish</figcaption></figure>
+        <div class="game-cands"></div>
+      </div>
+      <div class="game-foot"><p class="game-msg" aria-live="polite"></p><button class="game-next" hidden>Next</button></div>
+    </div>
+  </section>
+
+  <!-- ── Abstract ─────────────────────────────────────────── -->
+  <section class="section narrow">
+    <h2 class="script">Abstract</h2>
+    <p>
+      Reliable individual re-identification (re-ID) is essential for ecological monitoring but is particularly
+      difficult underwater. Re-ID pipelines combine detection or segmentation, a feature backbone and a learning
+      objective, yet the effect of these choices has not been evaluated end-to-end. We compare 120 pipeline
+      configurations, built from ten detection and segmentation inputs, four backbones and three objectives, on
+      37 individual Picasso triggerfish (<i>Rhinecanthus aculeatus</i>) filmed on the reef and in the lab, and repeat
+      the study on two further datasets with fewer shortcut cues. The best latency-constrained pipeline reaches an
+      open-set composite score of 0.962 at about 1&nbsp;ms per image on the lab + reef dataset. Backbone choice is the
+      dominant driver of performance on all three datasets.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div><b>3</b><span>datasets</span></div>
+    <div><b>120</b><span>pipelines</span></div>
+    <div><b>1,008</b><span>fold evaluations</span></div>
+    <div><b>1 ms</b><span>fastest pipeline</span></div>
+  </section>
+
+  <!-- ── Why re-ID ────────────────────────────────────────── -->
+  <section class="section wide">
+    <img class="deco deco-why" src="static/images/fish/fish-07.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Why tracking is not enough</h2>
+    <p class="lead">Following one fish through hours of reef video, a tracker keeps losing it or swapping it for another.</p>
+
+    <div class="clips">
+      <figure>
+        <video data-src="static/videos/id_switch.mp4" poster="static/videos/id_switch.jpg" muted loop playsinline></video>
+        <figcaption>The box jumps to a neighbouring fish (slowed down).</figcaption>
+      </figure>
+      <figure>
+        <video data-src="static/videos/occlusion.mp4" poster="static/videos/occlusion.jpg" muted loop playsinline></video>
+        <figcaption>The fish swims behind a coral head and the track is lost until it comes out the other side.</figcaption>
+      </figure>
+      <figure>
+        <video data-src="static/videos/plume.mp4" poster="static/videos/plume.jpg" muted loop playsinline></video>
+        <figcaption>While foraging, the box latches onto the sand the fish blows up.</figcaption>
+      </figure>
+      <figure>
+        <video data-src="static/videos/interaction.mp4" poster="static/videos/interaction.jpg" muted loop playsinline></video>
+        <figcaption>Chases and close encounters with other triggerfish.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Method ───────────────────────────────────────────── -->
+  <section class="section wide" id="method">
+    <img class="deco deco-method" src="static/images/fish/fish-10.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Method</h2>
+
+    <ol class="pipeline">
+      <li><span class="step-n">1</span><b>Video</b><small>reef footage, 30 fps</small></li>
+      <li><span class="step-n">2</span><b>Detect</b><small>RT-DETR</small></li>
+      <li><span class="step-n">3</span><b>Track</b><small>ReefTrack</small></li>
+      <li class="is-study"><span class="step-n">4</span><b>Crop</b><small>box or mask</small></li>
+      <li class="is-study"><span class="step-n">5</span><b>Embed</b><small>backbone + objective</small></li>
+      <li><span class="step-n">6</span><b>Match</b><small>open-set nearest neighbour</small></li>
+      <li><span class="step-n">7</span><b>Identity</b><small>per tracklet</small></li>
+    </ol>
+
+    <!-- Architecture of the varied stages. Chips with data-k are lit by page.js as it cycles through pipelines. -->
+    <div class="arch" aria-label="Pipeline architecture">
+      <div class="stage st-in">
+        <p class="st-h"><span>A</span>Detection &amp; segmentation</p>
+        <img class="st-frame" src="static/images/method/frame.webp" alt="Reef frame with the triggerfish boxed" loading="lazy" />
+        <div class="st-crops">
+          <figure data-k="box"><img src="static/images/method/box.webp" alt="" loading="lazy" /><figcaption>box</figcaption></figure>
+          <figure data-k="black"><img src="static/images/method/mask_black.webp" alt="" loading="lazy" /><figcaption>mask, black</figcaption></figure>
+          <figure data-k="mean"><img src="static/images/method/mask_mean.webp" alt="" loading="lazy" /><figcaption>mask, mean</figcaption></figure>
+        </div>
+        <div class="chips" data-group="in">
+          <span data-k="rtdetr">RT-DETR</span><span data-k="codetr">Co-DETR</span><span data-k="yolo11seg">YOLO11-seg</span><span data-k="cascade_mrcnn">Cascade Mask R-CNN</span><span data-k="mask2former">Mask2Former</span><span data-k="sam3">SAM 3</span>
+        </div>
+        <p class="st-n">10 inputs: 2 detectors + 4 segmenters × 2 fills</p>
+      </div>
+
+      <div class="stage st-bb">
+        <p class="st-h"><span>B</span>Feature backbone</p>
+        <svg class="net" viewBox="0 0 260 120" aria-hidden="true">
+          <rect x="4" y="24" width="56" height="56" rx="3" class="net-in" />
+          <text x="32" y="96" class="net-t">224×224×3</text>
+          <polygon points="74,18 96,26 96,78 74,86" class="net-l" />
+          <polygon points="104,26 124,33 124,71 104,78" class="net-l" />
+          <polygon points="132,33 150,39 150,65 132,71" class="net-l" />
+          <polygon points="158,39 174,44 174,60 158,65" class="net-l" />
+          <path d="M62 52 H72 M98 52 H102 M126 52 H130 M152 52 H156 M176 52 H190" class="net-a" />
+          <rect x="192" y="20" width="12" height="64" rx="2" class="net-v" />
+          <path d="M206 52 H220" class="net-a" />
+          <circle cx="236" cy="52" r="14" class="net-n" />
+          <text x="236" y="56" class="net-t" style="font-size:9px">ℓ₂</text>
+          <text x="198" y="96" class="net-t">d-dim</text>
+          <text x="236" y="80" class="net-t">embedding</text>
+        </svg>
+        <div class="chips stack" data-group="bb">
+          <span data-k="miewid"><i style="--c:#e07b28"></i>MiewID<small>EfficientNetV2 · 49 wildlife species</small></span>
+          <span data-k="megadescriptor"><i style="--c:#1f6fb5"></i>MegaDescriptor-L<small>Swin-L · 29 wildlife re-ID sets</small></span>
+          <span data-k="transreid"><i style="--c:#2f9e7a"></i>TransReID<small>ViT-B/16 · person re-ID</small></span>
+          <span data-k="dinov3"><i style="--c:#a05fc6"></i>DINOv3<small>ViT · self-supervised, 1.7B images</small></span>
+        </div>
+        <p class="st-n">4 backbones, fine-tuned end to end</p>
+      </div>
+
+      <div class="stage st-obj">
+        <p class="st-h"><span>C</span>Learning objective</p>
+        <div class="objs">
+          <figure data-k="softmax">
+            <svg viewBox="0 0 80 70" aria-hidden="true">
+              <path d="M40 4 V66 M6 46 L74 24" class="bd" />
+              <g class="c1"><circle cx="18" cy="16" r="3"/><circle cx="26" cy="22" r="3"/><circle cx="14" cy="26" r="3"/></g>
+              <g class="c2"><circle cx="58" cy="10" r="3"/><circle cx="66" cy="16" r="3"/><circle cx="56" cy="20" r="3"/></g>
+              <g class="c3"><circle cx="52" cy="52" r="3"/><circle cx="62" cy="58" r="3"/><circle cx="66" cy="46" r="3"/></g>
+              <g class="c4"><circle cx="18" cy="56" r="3"/><circle cx="26" cy="60" r="3"/></g>
+            </svg>
+            <figcaption>Softmax<small>classify identities</small></figcaption>
+          </figure>
+          <figure data-k="triplet">
+            <svg viewBox="0 0 80 70" aria-hidden="true">
+              <circle cx="36" cy="36" r="4" class="anc" />
+              <circle cx="22" cy="24" r="3.5" class="pos" />
+              <circle cx="64" cy="54" r="3.5" class="neg" />
+              <path d="M33 33 L25 27" class="pull" /><path d="M40 39 L59 50" class="push" />
+              <text x="36" y="50" class="lab">a</text><text x="14" y="20" class="lab">p</text><text x="68" y="66" class="lab">n</text>
+            </svg>
+            <figcaption>Triplet<small>pull same, push different</small></figcaption>
+          </figure>
+          <figure data-k="arcface">
+            <svg viewBox="0 0 80 70" aria-hidden="true">
+              <circle cx="40" cy="35" r="27" class="sph" />
+              <path d="M40 35 L64 22" class="ray" /><path d="M40 35 L60 52" class="ray" />
+              <path d="M58 25 A20 20 0 0 1 55 47" class="mg" />
+              <circle cx="64" cy="22" r="3" class="pos" /><circle cx="60" cy="52" r="3" class="neg" />
+              <text x="62" y="38" class="lab">m</text>
+            </svg>
+            <figcaption>ArcFace<small>angular margin</small></figcaption>
+          </figure>
+        </div>
+        <p class="st-n">3 objectives</p>
+      </div>
+
+      <div class="stage st-match">
+        <p class="st-h"><span>D</span>Open-set re-ID</p>
+        <svg class="emb" viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="100" cy="75" r="66" class="sph" />
+          <g class="g1"><circle cx="62" cy="40" r="4"/><circle cx="70" cy="34" r="4"/><circle cx="56" cy="48" r="4"/></g>
+          <g class="g2"><circle cx="140" cy="44" r="4"/><circle cx="148" cy="52" r="4"/><circle cx="134" cy="54" r="4"/></g>
+          <g class="g3"><circle cx="76" cy="112" r="4"/><circle cx="66" cy="104" r="4"/><circle cx="84" cy="118" r="4"/></g>
+          <circle cx="142" cy="49" r="20" class="thr" />
+          <path d="M127 70 L139 54" class="nn" />
+          <path d="M124 74 l4 -9 l4 9 l-8 -5.5 h8 z" class="q" />
+          <text x="108" y="90" class="lab">query</text>
+          <text x="152" y="24" class="lab">τ</text>
+        </svg>
+        <p class="st-rule">nearest gallery match by cosine similarity;<br/>below <i>τ</i> → a new individual</p>
+        <p class="st-n">Rank-1 · mAP · OSPA</p>
+      </div>
+    </div>
+    <p class="combo" aria-live="off">Pipeline <b class="combo-n">1</b> of 120: <span class="combo-t"></span></p>
+
+    <div class="follow">
+      <figure>
+        <video data-src="static/videos/follow.mp4" poster="static/videos/follow.jpg" muted loop playsinline></video>
+      </figure>
+      <figure>
+        <video data-src="static/videos/follow_grid.mp4" poster="static/videos/follow_grid.jpg" muted loop playsinline></video>
+      </figure>
+      <p class="caption">From raw footage to a stabilised view of each tracked fish. Right: four individuals from four dives.</p>
+    </div>
+  </section>
+
+  <!-- ── Data ─────────────────────────────────────────────── -->
+  <section class="section wide" id="data">
+    <img class="deco deco-data" src="static/images/fish/photo-2.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Three datasets</h2>
+    <p class="lead">Every pipeline is trained and tested on each dataset with three folds. Each fold holds out a third of the individuals entirely, so the model must also reject fish it has never seen.</p>
+
+    <aside class="shortcut-note">
+      <b>Shortcut cues</b>
+      <p>A model can score well without learning what a fish looks like. If each fish is always filmed at the same spot, in the same light, at the same distance, the network can memorise the background or the camera setup and still pick the right name. These shortcuts inflate scores and fail the moment the fish moves somewhere new.</p>
+    </aside>
+
+    <div class="shortcut-axis" aria-hidden="true"><span>more shortcut cues</span><i></i><span>fewer shortcut cues</span></div>
+    <div class="datasets">
+      <article class="ds">
+        <div class="strip"><img src="static/images/datasets/lab_1.webp" alt="" loading="lazy" /><img src="static/images/datasets/lab_3.webp" alt="" loading="lazy" /><img src="static/images/datasets/lab_5.webp" alt="" loading="lazy" /><img src="static/images/datasets/lab_2.webp" alt="" loading="lazy" /><img src="static/images/datasets/lab_4.webp" alt="" loading="lazy" /><img src="static/images/datasets/lab_6.webp" alt="" loading="lazy" /></div>
+        <h3>Lab + reef</h3>
+        <p class="ds-n">37 individuals · 4,392 images · 297 videos</p>
+        <p>Aquarium fish plus reef footage. Reef identities come from clip membership and each fish keeps its own surroundings, so the background can give an individual away.</p>
+      </article>
+      <article class="ds">
+        <div class="strip"><img src="static/images/datasets/wild_1.webp" alt="" loading="lazy" /><img src="static/images/datasets/wild_2.webp" alt="" loading="lazy" /><img src="static/images/datasets/wild_3.webp" alt="" loading="lazy" /><img src="static/images/datasets/wild_4.webp" alt="" loading="lazy" /><img src="static/images/datasets/wild_5.webp" alt="" loading="lazy" /><img src="static/images/datasets/wild_6.webp" alt="" loading="lazy" /></div>
+        <h3>Wild</h3>
+        <p class="ds-n">17 individuals · 1,668 images</p>
+        <p>Divers following one fish in the Maldives and at Lizard Island. Training and test frames come from the same recordings.</p>
+      </article>
+      <article class="ds">
+        <div class="strip"><img src="static/images/datasets/bg_1.webp" alt="" loading="lazy" /><img src="static/images/datasets/bg_2.webp" alt="" loading="lazy" /><img src="static/images/datasets/bg_3.webp" alt="" loading="lazy" /><img src="static/images/datasets/bg_4.webp" alt="" loading="lazy" /><img src="static/images/datasets/bg_5.webp" alt="" loading="lazy" /><img src="static/images/datasets/bg_6.webp" alt="" loading="lazy" /></div>
+        <h3>Controlled</h3>
+        <p class="ds-n">11 individuals · 1,320 images · 79 videos</p>
+        <p>Every fish filmed against the same set of backdrops and lighting, on one rig, on the same day. Background, light, position and distance are shared by all individuals, so only the fish itself can tell them apart. The most robust test.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Results ──────────────────────────────────────────── -->
+  <section class="section wide" id="results">
+    <img class="deco deco-results" src="static/images/fish/fish-04.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Results</h2>
+
+    <div class="best" id="best"></div>
+    <p class="caption">Best pipeline per dataset by open-set composite score, the mean of Rank-1, mAP and unknown-rejection rate (OSPA), ± SD over folds.</p>
+
+    <div class="chart-controls" role="tablist" aria-label="Dataset">
+      <button role="tab" data-ds="paper" aria-selected="true">Lab + reef</button>
+      <button role="tab" data-ds="wild" aria-selected="false">Wild</button>
+      <button role="tab" data-ds="background" aria-selected="false">Controlled</button>
+      <button role="tab" data-ds="mean" aria-selected="false">Mean of three</button>
+      <span class="sep"></span>
+      <button data-metric="os" class="metric is-on">Composite</button>
+      <button data-metric="rank1" class="metric">Rank-1</button>
+      <button data-metric="mAP" class="metric">mAP</button>
+      <button data-metric="OSPA" class="metric">OSPA</button>
+    </div>
+    <div class="heatmap-wrap"><div id="heatmap" class="heatmap"></div></div>
+
+    <figure class="pareto-fig">
+      <div id="pareto" class="chart"></div>
+      <figcaption>Score against latency for every pipeline. The line traces the best score available at each speed.</figcaption>
+    </figure>
+
+    <div class="two-up">
+      <figure>
+        <div id="slope" class="chart"></div>
+        <figcaption>Mean score per backbone on each dataset. Scores fall as shortcut cues are removed; the order of backbones barely changes.</figcaption>
+      </figure>
+      <figure>
+        <div id="breakdown" class="chart"></div>
+        <figcaption>Best box pipeline per backbone, split by metric.</figcaption>
+      </figure>
+    </div>
+
+    <p class="notes">
+      Means over three identity-held-out folds; differences under about 0.03 are within fold-to-fold noise.
+      The wild and controlled runs cover the 108 pipelines without Co-DETR.
+      Latency is from the paper run on one A100.
+      Wild splits come from within the same recordings, which inflates absolute scores.
+      Wild TransReID runs were unstable (ArcFace diverged; triplet stopped after 1&ndash;2 epochs).
+    </p>
+  </section>
+
+  <!-- ── Grad-CAM ─────────────────────────────────────────── -->
+  <section class="section wide" id="attention">
+    <img class="deco deco-cam" src="static/images/fish/fish-08.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Where the model looks</h2>
+    <p class="cam-hint">Hover over a fish to see the attention map the model uses to predict its identity.</p>
+    <div class="cam-ctl"><button type="button" class="cam-toggle" aria-pressed="false">Show Grad-CAM</button></div>
+    <div class="cams">
+      <button type="button" class="cam"><img src="static/images/gradcam/1_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/1_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+      <button type="button" class="cam"><img src="static/images/gradcam/2_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/2_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+      <button type="button" class="cam"><img src="static/images/gradcam/3_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/3_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+      <button type="button" class="cam"><img src="static/images/gradcam/4_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/4_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+      <button type="button" class="cam"><img src="static/images/gradcam/5_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/5_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+      <button type="button" class="cam"><img src="static/images/gradcam/6_input.webp" alt="Held-out fish, input crop" loading="lazy" /><img class="ov" src="static/images/gradcam/6_overlay.webp" alt="Grad-CAM overlay" loading="lazy" /></button>
+    </div>
+    <p class="caption">MegaDescriptor-L + triplet on RT-DETR crops of six held-out fish from the controlled set. Attention falls on the body stripes and face markings rather than the tank.</p>
+  </section>
+
+  <!-- ── BibTeX ───────────────────────────────────────────── -->
+  <section class="section narrow" id="bibtex">
+    <h2 class="script">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button">Copy</button>
+<pre><code>@inproceedings{yankov2026marinereid,
+  title     = {Marine Wildlife Individual Re-identification Using Deep Learning:
+               A Component Variation Study with Picasso Triggerfish},
+  author    = {Yankov, Tedi and Amini-Naieni, Niki and King, Oliver and
+               Zisserman, Andrew and Newport, Cait},
+  booktitle = {ECCV 2026 Workshop on Marine Vision},
+  year      = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer>
+    <img class="deco-foot" src="static/images/fish/fish-06.webp" alt="" aria-hidden="true" />
+    <p>Supported by the UKRI Intelligent Earth CDT (EP/Y030907/1).</p>
+    <p>Layout after the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="static/js/page.js"></script>
+  <script src="static/js/game.js"></script>
+  <script src="static/js/results.js"></script>
+</body>
+</html>
