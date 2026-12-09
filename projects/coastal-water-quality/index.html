@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Project page: Monitoring Coastal Water Quality and Marine Ecosystem Change (CCAI tutorial, NeurIPS 2026 TCCML).
+  Plain HTML/CSS/JS, no build step. Served at /projects/coastal-water-quality/.
+
+  Editing guide
+  - Text: edit directly below.
+  - Results numbers live in static/js/page.js (DATA), copied from the executed tutorial notebook outputs.
+  - Map crops + satellite images: _build/make_assets.py. Algae decorations: static/images/algae/*.svg.
+  - _build/ starts with an underscore, so GitHub Pages does not publish it.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Coastal Water Quality with Satellites and ML | Tedi Yankov</title>
+  <meta name="description" content="An interactive tutorial on predicting coastal water quality from satellite data with machine learning, and evaluating it honestly. NeurIPS 2026 Tackling Climate Change with ML workshop." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon/favicon-32x32.png" />
+  <link rel="stylesheet" href="static/css/page.css" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="../../index.html" class="home">Tedi Yankov</a>
+    <a href="../../projects.html">← Projects</a>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <header class="hero">
+    <img class="deco deco-hero-l" src="static/images/algae/eddy.svg" alt="" aria-hidden="true" />
+    <img class="deco deco-hero-r" src="static/images/algae/diatoms.svg" alt="" aria-hidden="true" />
+
+    <h1>Monitoring Coastal Water Quality and Marine Ecosystem Change Using Satellite Remote Sensing and Machine Learning</h1>
+
+    <p class="authors"><a href="../../index.html">Tedi Yankov</a></p>
+    <p class="affil">University of Oxford</p>
+    <p class="venue">NeurIPS 2026 Workshop on Tackling Climate Change with Machine Learning</p>
+    <p class="badges"><span>Tutorial</span><span class="spot">Spotlight talk</span></p>
+
+    <div class="buttons">
+      <a class="btn" href="https://colab.research.google.com/drive/12MiEdHONfEk1NCU5c0S-Ns95nxgyheSc?usp=sharing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8z" /></svg>Open in Colab
+      </a>
+      <a class="btn" href="#talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2" /><path d="M17 10l5-3v10l-5-3" /></svg>Talk
+      </a>
+      <a class="btn" href="https://github.com/climatechange-ai-tutorials/monitoring-coastal-water-quality-and-marine-ecosystem-change">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6" /></svg>Code
+      </a>
+      <a class="btn" href="https://www.climatechange.ai/papers/neurips2026/140/slides.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M12 16v4 M8 20h8" /></svg>Slides
+      </a>
+      <a class="btn" href="https://www.climatechange.ai/papers/neurips2026/140/poster.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1.5" /><path d="M8 7h8 M8 11h8 M8 15h5" /></svg>Poster
+      </a>
+    </div>
+  </header>
+
+  <section class="banner">
+    <img src="static/images/space/adriatic_wide.webp" alt="Satellite image of green algal bloom swirls along the Italian Adriatic coast" />
+    <img class="banner-fil" src="static/images/algae/filaments.svg" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- ── Abstract ─────────────────────────────────────────── -->
+  <section class="section narrow">
+    <h2 class="script">Abstract</h2>
+    <p>
+      Harmful algal blooms are becoming more frequent under climate change, and satellites can monitor whole coastal
+      seas almost daily, giving us the granularity we need to build early warning systems. However, satellites cannot
+      see through clouds, so we need to fill the gaps. Using 2019–2022 Copernicus Marine Service data for the Northern
+      Adriatic, this tutorial asks whether sea temperature, season and location can predict chlorophyll-a, a pigment
+      index and turbidity as derived from satellite observations. Learners first check that the targets are valid and
+      that the inputs do not share information with them. They then train random forest, gradient boosting and CNN
+      models and compare them against simple baselines on a held-out year. The best models match a pixel-by-month
+      climatology, spatial cross-validation shows that part of their skill is memorised location, and the CNN's spatial
+      context adds only modestly. Rather than a new state-of-the-art model, the tutorial teaches a reusable pipeline
+      construction and evaluation toolkit for environmental ML applications.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div><b>4</b><span>years of data</span></div>
+    <div><b>2.0 M</b><span>pixel-days</span></div>
+    <div><b>3</b><span>water-quality targets</span></div>
+    <div><b>17 g</b><span>CO₂e to run</span></div>
+  </section>
+
+  <!-- ── From space ───────────────────────────────────────── -->
+  <section class="section wide" id="space">
+    <img class="deco deco-space" src="static/images/algae/cells.svg" alt="" aria-hidden="true" />
+    <h2 class="script">Watching blooms from space</h2>
+    <p class="lead">Nutrient runoff and warming feed algal blooms that can strip water of oxygen and close fisheries. Ships sample a few points; ocean-colour satellites see whole seas almost every day, wherever there are no clouds.</p>
+
+    <div class="mosaic">
+      <img src="static/images/space/adriatic.webp" alt="Algal bloom swirls in the Northern Adriatic" loading="lazy" />
+      <img src="static/images/space/erie.webp" alt="Bright green algal bloom spreading across a lake" loading="lazy" />
+      <img src="static/images/space/coast.webp" alt="Turquoise sediment and plankton swirls along a forested coastline" loading="lazy" />
+    </div>
+
+    <h3 class="sub">Bloom season and winter in the Northern Adriatic</h3>
+    <div class="compare" style="--pos: 50%">
+      <img src="static/images/maps/winter.webp" alt="Chlorophyll-a map, 15 January 2020" />
+      <img class="top" src="static/images/maps/spring.webp" alt="Chlorophyll-a map, 15 April 2020" />
+      <span class="tag tag-l">15 Apr 2020</span><span class="tag tag-r">15 Jan 2020</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Slide between bloom season and winter" />
+      <i class="handle" aria-hidden="true"></i>
+    </div>
+    <div class="cbar"><span>0.1</span><i class="greens"></i><span>30 mg m⁻³ chlorophyll-a</span></div>
+    <p class="caption">Drag to compare. The Po River plume along the Italian coast stays green all year and spreads offshore in spring.</p>
+  </section>
+
+  <!-- ── Data ─────────────────────────────────────────────── -->
+  <section class="section wide" id="data">
+    <img class="deco deco-data" src="static/images/algae/eddy.svg" alt="" aria-hidden="true" />
+    <h2 class="script">Three targets</h2>
+    <p class="lead">Ocean colour and sea-surface temperature from the Copernicus Marine Service, 2019 to 2022. From the reflectance we derive three indicators of water quality, and check each one means what it appears to.</p>
+
+    <div class="targets">
+      <div class="chart-controls" role="tablist" aria-label="Target">
+        <button role="tab" data-t="chl" aria-selected="true">Chlorophyll-a</button>
+        <button role="tab" data-t="ndci" aria-selected="false">NDCI-like index</button>
+        <button role="tab" data-t="turb" aria-selected="false">Turbidity proxy</button>
+      </div>
+      <div class="target-view">
+        <figure><img id="target-img" src="static/images/maps/chl.webp" alt="Target map" /><figcaption>15 April 2020</figcaption></figure>
+        <div class="target-text">
+          <h3 id="target-h"></h3>
+          <p id="target-p"></p>
+          <div class="check"><b id="target-v"></b><span id="target-c"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Method ───────────────────────────────────────────── -->
+  <section class="section wide" id="method">
+    <img class="deco deco-method" src="static/images/algae/diatoms.svg" alt="" aria-hidden="true" />
+    <h2 class="script">Method</h2>
+
+    <ol class="pipeline">
+      <li><span class="step-n">1</span><b>Download</b><small>Copernicus Marine toolbox</small></li>
+      <li><span class="step-n">2</span><b>Targets</b><small>Chl-a, NDCI-like, turbidity</small></li>
+      <li><span class="step-n">3</span><b>Features</b><small>SST, season, location</small></li>
+      <li><span class="step-n">4</span><b>Models</b><small>Baselines, trees, CNN</small></li>
+      <li><span class="step-n">5</span><b>Evaluate</b><small>One shared test set</small></li>
+    </ol>
+
+    <div class="timeline" aria-label="Train on 2019 and 2020, validate on 2021, test on 2022">
+      <div class="tr"><b>Train</b><span>2019</span><span>2020</span></div>
+      <div class="va"><b>Validate</b><span>2021</span></div>
+      <div class="te"><b>Test</b><span>2022</span></div>
+    </div>
+    <p class="pipeline-note">Split by year, so the test year is never seen during training. Every model is scored on the same 2022 pixels.</p>
+
+    <div class="models">
+      <article style="--sc: #c08a3e">
+        <h3>Baselines</h3>
+        <p>What skill comes for free: the average for each pixel, by month or within 15 days, and a random forest that sees only location and season.</p>
+      </article>
+      <article style="--sc: #2f8f6b">
+        <h3>Tree ensembles</h3>
+        <p>Random forest and gradient boosting on per-pixel sea temperature, season and location.</p>
+      </article>
+      <article style="--sc: #3f6fb5">
+        <h3>CNN</h3>
+        <p>Reads a 9×9 patch of sea temperature around each pixel. A 1×1 version tests whether the spatial context helps.</p>
+        <svg class="patch" viewBox="0 0 200 70" aria-hidden="true">
+          <g class="g9"></g><text x="58" y="68">9×9</text>
+          <g class="g1"></g><text x="155" y="68">1×1</text>
+        </svg>
+      </article>
+    </div>
+
+    <h3 class="sub">Why the inputs must be independent of the targets</h3>
+    <div class="circ">
+      <div class="chart-controls" role="tablist" aria-label="Inputs">
+        <button role="tab" data-in="phys" aria-selected="true">Physical drivers</button>
+        <button role="tab" data-in="rrs" aria-selected="false">Reflectance bands</button>
+      </div>
+      <div class="circ-bars" id="circ"></div>
+      <p class="caption" id="circ-cap"></p>
+    </div>
+  </section>
+
+  <!-- ── Results ──────────────────────────────────────────── -->
+  <section class="section wide" id="results">
+    <img class="deco deco-results" src="static/images/algae/cells.svg" alt="" aria-hidden="true" />
+    <h2 class="script">Results</h2>
+
+    <div class="findings">
+      <div><span class="k">ML vs climatology</span><b>+0.003</b><span>Chlorophyll-a R² of the best model (0.509) over the best baseline (0.506). No model beats a baseline by more than 0.01.</span></div>
+      <div><span class="k">Memorised location</span><b>0.35 → 0.08</b><span>NDCI-like R² when test locations are unseen. Location is the top feature.</span></div>
+      <div><span class="k">Spatial context</span><b>+0.03 to +0.06</b><span>R² the CNN gains from a 9×9 patch over a single pixel.</span></div>
+      <div><span class="k">An unusual year</span><b>−0.3</b><span>R² drop from the 2021 validation year to the 2022 test year, for every model.</span></div>
+    </div>
+
+    <h3 class="sub">Every model on the 2022 test year</h3>
+    <div class="chart-controls" id="lb-target" role="tablist" aria-label="Target">
+      <button role="tab" data-t="chl" aria-selected="true">Chlorophyll-a</button>
+      <button role="tab" data-t="ndci" aria-selected="false">NDCI-like</button>
+      <button role="tab" data-t="turb" aria-selected="false">Turbidity</button>
+      <span class="sep"></span>
+      <button data-m="r2" class="is-on">R²</button>
+      <button data-m="csi">Bloom CSI</button>
+      <button data-m="pod">Bloom detection rate</button>
+    </div>
+    <div class="chart" id="leaderboard"></div>
+    <p class="caption">The dashed line marks the best baseline. CSI and detection rate score high-value (bloom) events. Hover a bar for every metric.</p>
+
+    <h3 class="sub">Is the model learning a map or a mechanism?</h3>
+    <div class="two-up spatial">
+      <figure>
+        <img src="static/images/maps/folds.webp" alt="Northern Adriatic split into 0.5 degree blocks coloured by cross-validation fold" loading="lazy" />
+        <figcaption>0.5° blocks, held out four folds at a time.</figcaption>
+      </figure>
+      <div>
+        <div class="chart" id="spatial"></div>
+        <p class="caption">Random forest R² with lat/lon as inputs, tested on random pixels versus whole unseen blocks.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Predictions on 21 April 2022</h3>
+    <div class="chart-controls" id="pred-ctl" role="tablist" aria-label="Model">
+      <button role="tab" data-p="clim" aria-selected="true">Monthly climatology</button>
+      <button role="tab" data-p="rf" aria-selected="false">Random forest</button>
+      <button role="tab" data-p="gb" aria-selected="false">Gradient boosting</button>
+      <button role="tab" data-p="cnn" aria-selected="false">CNN 9×9</button>
+    </div>
+    <div class="preds">
+      <figure><img src="static/images/maps/pred_obs.webp" alt="Observed chlorophyll-a" /><figcaption>Observed</figcaption></figure>
+      <figure><img id="pred-img" src="static/images/maps/pred_clim.webp" alt="Predicted chlorophyll-a" /><figcaption id="pred-cap">Monthly climatology</figcaption></figure>
+    </div>
+    <p class="caption">Every model recovers the Po plume gradient but smooths away the filaments and coastal extremes where blooms form. The CNN leaves coastal pixels blank where its patch would reach onto land.</p>
+  </section>
+
+  <!-- ── Talk ─────────────────────────────────────────────── -->
+  <section class="section wide" id="talk">
+    <img class="deco deco-talk" src="static/images/algae/eddy.svg" alt="" aria-hidden="true" />
+    <h2 class="script">Spotlight talk</h2>
+    <a class="talk" href="https://slideslive.com/39097653">
+      <img src="static/images/space/coast.webp" alt="" loading="lazy" />
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg></span>
+      <span class="talk-t">Watch the 10-minute talk on SlidesLive</span>
+    </a>
+  </section>
+
+  <!-- ── Take-home ────────────────────────────────────────── -->
+  <section class="section narrow" id="takeaway">
+    <h2 class="script">Take-home</h2>
+    <p class="takehome">Always compare machine-learning models with simple baselines. Here, a seasonal climatology matched them.</p>
+    <ul class="toolkit">
+      <li><b>Validate targets</b><span>against independent products before modelling them</span></li>
+      <li><b>Keep inputs independent</b><span>of the targets, or R² approaches 1 for free</span></li>
+      <li><b>Benchmark baselines</b><span>on the same test set as every model</span></li>
+      <li><b>Hold out space</b><span>with block cross-validation, not random pixels</span></li>
+      <li><b>Hold out time</b><span>with a whole unseen year</span></li>
+      <li><b>Report emissions</b><span>the whole notebook runs for about 17 g CO₂e</span></li>
+    </ul>
+  </section>
+
+  <!-- ── BibTeX ───────────────────────────────────────────── -->
+  <section class="section narrow" id="bibtex">
+    <h2 class="script">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button">Copy</button>
+<pre><code>@inproceedings{yankov2026coastal,
+  title     = {Monitoring Coastal Water Quality and Marine Ecosystem Change
+               Using Satellite Remote Sensing and Machine Learning},
+  author    = {Yankov, Tedi},
+  booktitle = {NeurIPS 2026 Workshop on Tackling Climate Change
+               with Machine Learning},
+  year      = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer>
+    <img class="deco-foot" src="static/images/algae/cells.svg" alt="" aria-hidden="true" />
+    <p>Data: E.U. Copernicus Marine Service Information.</p>
+    <p>Satellite images: Northern Adriatic, contains modified Copernicus Sentinel data (ESA). Lake Erie, NASA. Coastline, Unsplash.</p>
+    <p>Supported by the UKRI Intelligent Earth CDT (EP/Y030907/1).</p>
+    <p>Layout after the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="static/js/page.js"></script>
+</body>
+</html>
