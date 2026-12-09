@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Project page: TM-GNN, a temporal multiplex graph neural network for dynamic link prediction.
+  Plain HTML/CSS/JS, no build step. Served at /projects/tm-gnn/.
+
+  Editing guide
+  - Shares CSS, map helpers, data and bird images with ../seabird-foraging/ (see that page's _build/ for the data).
+    This page adds static/css/tm.css and static/js/tm.js.
+  - Paper / Code buttons: set href and remove "is-disabled" / aria-disabled when they exist.
+  - Benchmark numbers are Table 2 of the report (in tm.js, MODELS).
+  - The hidden-state strips in the architecture are schematic, driven by each site's real monthly activity;
+    they are not the trained model's activations.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM-GNN: Temporal Multiplex Graph Neural Network | Tedi Yankov</title>
+  <meta name="description" content="TM-GNN: a factorised temporal multiplex graph neural network for dynamic link prediction, with an interactive walk through the architecture." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon/favicon-32x32.png" />
+  <link rel="stylesheet" href="../seabird-foraging/static/css/page.css" />
+  <link rel="stylesheet" href="static/css/tm.css" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="../../index.html" class="home">Tedi Yankov</a>
+    <a href="../../projects.html">← Projects</a>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <header class="hero">
+    <img class="deco deco-hero-l flip" src="../seabird-foraging/static/images/birds/glide-dark.webp" alt="" aria-hidden="true" />
+    <img class="deco deco-hero-r" src="../seabird-foraging/static/images/birds/flap.webp" alt="" aria-hidden="true" />
+
+    <h1>TM-GNN</h1>
+    <p class="subtitle">A Factorised Temporal Multiplex Graph Neural Network for Dynamic Link Prediction</p>
+
+    <p class="authors">
+      <a href="../../index.html">Tedi Yankov</a>,
+      <span>Sinclaire Schuetze</span>,
+      <span>Wang Ngai Yeung</span>,
+      <span>Tim Guilford</span>,
+      <span>Xiaowen Dong</span>
+    </p>
+    <p class="affil">University of Oxford</p>
+    <p class="venue">Manuscript in preparation</p>
+
+    <div class="buttons">
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper
+      </a>
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6" /></svg>Code
+      </a>
+      <a class="btn alt" href="../seabird-foraging/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c4-1 6-5 10-5s6 4 10 5 M5 12l3-4 M19 12l-3-4" /></svg>Application: seabird foraging
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Multiplex stack (banner) ─────────────────────────── -->
+  <section class="stack-wrap">
+    <div class="stack" id="stack" role="img" aria-label="Three stacked graph layers over the same 82 sites: monthly foraging edges, chlorophyll similarity and geographic proximity"></div>
+    <div class="stack-ctl">
+      <button class="play" id="st-play" aria-label="Pause"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z" /></svg></button>
+      <input type="range" id="st-month" min="0" max="71" value="0" aria-label="Month" />
+      <output id="st-label"></output>
+      <span class="sep"></span>
+      <label class="spread"><span>flatten</span><input type="range" id="st-spread" min="0" max="100" value="100" aria-label="Layer spacing" /><span>stack</span></label>
+    </div>
+    <p class="caption">One graph, three kinds of edge over the same 82 sites. Hover a site to follow it through the layers.</p>
+  </section>
+
+  <!-- ── Abstract ─────────────────────────────────────────── -->
+  <section class="section narrow">
+    <h2 class="script">Abstract</h2>
+    <p>
+      Many ecological networks are both temporal, with links that appear and disappear over time, and multiplex, with several
+      kinds of relation between the same nodes. Existing graph models handle one or the other. TM-GNN factorises the two: a
+      static multiplex encoder runs graph attention over every edge type at once and produces an embedding for each node. That
+      embedding initialises a temporal encoder, which steps through the sequence of snapshots with a GRU. An MLP then scores
+      any pair of nodes from their final states. On a network of Manx shearwater foraging sites built from 18 years of GPS
+      tracking, TM-GNN beats five baselines on five of six metrics. It reaches ROC-AUC 0.922 and AP 0.881 on nodes held out
+      of training. Adding the multiplex and temporal components one at a time improves performance at each step, so the gain
+      comes from combining them.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div><b>3</b><span>edge types</span></div>
+    <div><b>72</b><span>snapshots</span></div>
+    <div><b>64</b><span>dim. embeddings</span></div>
+    <div><b>0.922</b><span>ROC-AUC, unseen nodes</span></div>
+  </section>
+
+  <!-- ── Problem ──────────────────────────────────────────── -->
+  <section class="section wide" id="problem">
+    <img class="deco deco-a" src="../seabird-foraging/static/images/birds/soar.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Two kinds of structure</h2>
+    <p class="lead">Dynamic link prediction asks which edges will exist at the next time step. Here the data carries two kinds of
+      structure that existing models see only one of.</p>
+    <div class="kinds">
+      <article style="--sc: var(--l-for)">
+        <h3>Temporal</h3>
+        <p>Foraging edges change every month. Whether two sites are linked next month depends on how links built up and decayed before.</p>
+        <svg viewBox="0 0 240 90" class="mini-t" aria-hidden="true"></svg>
+      </article>
+      <article style="--sc: var(--l-chl)">
+        <h3>Multiplex</h3>
+        <p>The same sites are also related by ecology and geography: similar productivity, or simply being close. These layers hold
+          context the foraging edges do not.</p>
+        <svg viewBox="0 0 240 90" class="mini-m" aria-hidden="true"></svg>
+      </article>
+      <article style="--sc: var(--ink)">
+        <h3>Both</h3>
+        <p>Temporal GNNs model one edge type through time. Multiplex GNNs model many edge types at a single point in time.
+          TM-GNN does both.</p>
+        <table class="gap">
+          <tr><th></th><th>time</th><th>layers</th></tr>
+          <tr><td>GCN</td><td>–</td><td>–</td></tr>
+          <tr><td>Multiplex GCN</td><td>–</td><td>✓</td></tr>
+          <tr><td>Temporal GNN</td><td>✓</td><td>–</td></tr>
+          <tr class="me"><td>TM-GNN</td><td>✓</td><td>✓</td></tr>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Architecture ─────────────────────────────────────── -->
+  <section class="section wide" id="architecture">
+    <img class="deco deco-b flip" src="../seabird-foraging/static/images/birds/bank.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Architecture</h2>
+    <p class="lead">Follow one site through a forward pass. Press play, or click a stage. Pick another site from the menu or by
+      clicking it in the stack above.</p>
+
+    <div class="arch-bar">
+      <button class="play" id="fw-play" aria-label="Play the forward pass"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" /></svg></button>
+      <ol class="fw-steps" id="fw-steps">
+        <li data-s="0">Node features</li>
+        <li data-s="1">Static multiplex encoder</li>
+        <li data-s="2">Temporal encoder</li>
+        <li data-s="3">Link predictor</li>
+      </ol>
+      <label class="site-pick">Site <select id="site"></select></label>
+    </div>
+
+    <div class="arch tm" id="arch">
+      <div class="stage" data-s="0" style="--sc:#8a6a3b">
+        <p class="st-h"><span>A</span>Node features</p>
+        <svg viewBox="0 0 220 210" id="svg-a" aria-hidden="true"></svg>
+        <p class="st-n">5 covariates → 2-layer MLP → 64-d</p>
+      </div>
+      <div class="stage" data-s="1" style="--sc:var(--l-chl)">
+        <p class="st-h"><span>B</span>Static multiplex encoder</p>
+        <svg viewBox="0 0 240 210" id="svg-b" aria-hidden="true"></svg>
+        <p class="st-n">2 × heterogeneous GAT, 4 heads, mean over edge types</p>
+      </div>
+      <div class="stage wide-st" data-s="2" style="--sc:var(--l-for)">
+        <p class="st-h"><span>C</span>Temporal encoder</p>
+        <svg viewBox="0 0 420 210" id="svg-c" aria-hidden="true"></svg>
+        <p class="st-n">for each month: GAT over foraging edges → linear → GRU</p>
+      </div>
+      <div class="stage" data-s="3" style="--sc:var(--ink)">
+        <p class="st-h"><span>D</span>Link predictor</p>
+        <svg viewBox="0 0 200 210" id="svg-d" aria-hidden="true"></svg>
+        <p class="st-n">[h<sub>i</sub> ‖ h<sub>j</sub>] → 3-layer MLP → p(i, j)</p>
+      </div>
+    </div>
+    <p class="fw-text" id="fw-text" aria-live="polite"></p>
+    <p class="notes">Covariates, neighbours and monthly activity are the real data for the chosen site. The embedding and hidden-state
+      colours are schematic, not the trained model's values.</p>
+
+    <h3 class="sub">Design choices</h3>
+    <ul class="toolkit choices-list">
+      <li><b>Static first, then time</b><span>ecology is a prior that initialises the GRU; the foraging sequence updates it</span></li>
+      <li><b>Dual initialisation</b><span>the static embedding sets both the GRU's first hidden state and the first node inputs</span></li>
+      <li><b>Attention on every layer</b><span>each edge type has its own GAT, so the model learns which neighbours matter per relation</span></li>
+      <li><b>Normalised embeddings</b><span>LayerNorm before scoring stops the predictor from using embedding size as a proxy for “seen in training”</span></li>
+      <li><b>Small by design</b><span>64-d hidden size, 4 heads, 2 static layers, 1 GRU layer, dropout 0.2</span></li>
+      <li><b>Pairwise scoring</b><span>any pair can be scored, including pairs where a node has never been seen</span></li>
+    </ul>
+  </section>
+
+  <!-- ── Evaluation ───────────────────────────────────────── -->
+  <section class="section wide" id="evaluation">
+    <h2 class="script">Two ways to test it</h2>
+    <p class="lead">Predicting future links among known sites is one task. Predicting links for sites the model has never seen is
+      a harder one, and it is the one that matters for newly tracked colonies or newly found patches.</p>
+    <div class="chart-controls" id="ev-ctl">
+      <button aria-pressed="true" data-m="tr">Transductive: future months</button>
+      <button aria-pressed="false" data-m="in">Inductive: unseen sites</button>
+    </div>
+    <div class="evals">
+      <div class="ev-time" id="ev-time"></div>
+      <div class="ev-nodes" id="ev-nodes"></div>
+    </div>
+    <p class="caption" id="ev-cap"></p>
+  </section>
+
+  <!-- ── Results ──────────────────────────────────────────── -->
+  <section class="section wide" id="results">
+    <img class="deco deco-c" src="../seabird-foraging/static/images/birds/glide-dark.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Results</h2>
+
+    <div class="findings reveal">
+      <div><span class="k">Unseen sites</span><b>0.922</b><span>ROC-AUC, best of six models (AP 0.881, F1 0.882)</span></div>
+      <div><span class="k">Future months</span><b>0.872</b><span>ROC-AUC and F1 0.898 when predicting new months</span></div>
+      <div><span class="k">vs Temporal GNN</span><b>+0.059</b><span>ROC-AUC on unseen sites from adding the multiplex encoder</span></div>
+      <div><span class="k">Layers alone</span><b>0.511</b><span>a multiplex GCN without time barely beats chance on unseen sites</span></div>
+    </div>
+
+    <h3 class="sub">Benchmark</h3>
+    <div class="chart-controls" id="bm-ctl"></div>
+    <div class="chart bm" id="bench"></div>
+    <p class="caption">Five baselines of increasing complexity. Hover a bar for all six numbers.</p>
+
+    <h3 class="sub">Adding one component at a time</h3>
+    <p class="lead">On future months, each added component improves ROC-AUC, and the largest step comes from combining them. On unseen sites, layers without time make things worse, and time without layers is not enough.</p>
+    <div class="chart ladder" id="ladder"></div>
+
+    <h3 class="sub">Training diagnostics</h3>
+    <div class="diag">
+      <img src="../seabird-foraging/static/images/fig/diagnostics.webp" alt="Training and validation loss and ROC-AUC curves, test ROC and precision-recall curves, and predicted score distributions" loading="lazy" />
+      <p>The ROC (AUC 0.922) and precision–recall (AUC 0.881) curves show strong discrimination on unseen sites. Two problems
+        remain. Validation loss rises from about epoch 10 even with early stopping, a sign of overfitting. And most predicted
+        probabilities fall below 0.3 for both classes, so the scores need calibrating before they are read as probabilities.</p>
+    </div>
+  </section>
+
+  <!-- ── Application ──────────────────────────────────────── -->
+  <section class="section wide" id="application">
+    <a class="app-card" href="../seabird-foraging/">
+      <img src="../seabird-foraging/static/images/birds/watercolour.webp" alt="Watercolour of a Manx shearwater standing on a rock, another in flight" loading="lazy" />
+      <div>
+        <p class="k">Application</p>
+        <h3>Modelling seabird foraging dynamics in the Celtic Seas</h3>
+        <p>We use the trained model to find which foraging patches hold the shearwater network together, and how few of them are
+          protected. The page opens with a game against the network.</p>
+        <span class="btn">Open the application page →</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ── Next ─────────────────────────────────────────────── -->
+  <section class="section narrow" id="next">
+    <h2 class="script">Next steps</h2>
+    <ul class="toolkit">
+      <li><b>Dynamic layers</b><span>time-resolved chlorophyll and ocean layers, so every edge type changes in time</span></li>
+      <li><b>Calibration</b><span>calibrated scores and uncertainty on every predicted edge</span></li>
+      <li><b>Regularisation</b><span>reduce the overfitting seen after ~10 epochs</span></li>
+      <li><b>Other networks</b><span>more species, and temporal multiplex graphs outside ecology</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <img class="deco-foot" src="../seabird-foraging/static/images/birds/standing.webp" alt="" aria-hidden="true" />
+    <p>GPS tracking data: Oxford Navigation Group, Department of Biology, University of Oxford.</p>
+    <p>Supported by the UKRI Intelligent Earth CDT (EP/Y030907/1).</p>
+    <p>Layout after the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="../seabird-foraging/static/js/map.js"></script>
+  <script src="static/js/tm.js"></script>
+</body>
+</html>

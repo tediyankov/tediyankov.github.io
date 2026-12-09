@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Project page: Modelling Manx shearwater foraging dynamics with network-based ML.
+  Plain HTML/CSS/JS, no build step. Served at /projects/seabird-foraging/.
+
+  Editing guide
+  - Text: edit directly below. Code button: set href and remove "is-disabled" / aria-disabled when the repo is public.
+  - Data in static/data/*.json is made by _build/build_data.py from the project export and raw tracks
+    (paths at the top of that script). Bird cut-outs and report figures: _build/make_birds.py.
+  - static/paper.pdf is the report without its cover page.
+  - The tm-gnn page (../tm-gnn/) reuses this page's CSS, map JS, data and bird images.
+  - _build/ starts with an underscore, so GitHub Pages does not publish it.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelling Seabird Foraging Dynamics in the Celtic Seas | Tedi Yankov</title>
+  <meta name="description" content="Graph machine learning on 18 years of Manx shearwater GPS tracks: a temporal multiplex foraging network, its resilience, and the protection gap at sea." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon/favicon-32x32.png" />
+  <link rel="stylesheet" href="static/css/page.css" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="../../index.html" class="home">Tedi Yankov</a>
+    <a href="../../projects.html">← Projects</a>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <header class="hero">
+    <img class="deco deco-hero-l" src="static/images/birds/soar.webp" alt="" aria-hidden="true" />
+    <img class="deco deco-hero-r" src="static/images/birds/bank.webp" alt="" aria-hidden="true" />
+
+    <h1>Modelling Seabird Foraging Dynamics in the Celtic Seas Using Network-Based Machine Learning</h1>
+
+    <p class="authors">
+      <a href="../../index.html">Tedi Yankov</a>,
+      <span>Sinclaire Schuetze</span>,
+      <span>Wang Ngai Yeung</span>,
+      <span>Tim Guilford</span>,
+      <span>Xiaowen Dong</span>
+    </p>
+    <p class="affil">University of Oxford</p>
+    <p class="venue">Intelligent Earth CDT mini-project report, 2026</p>
+
+    <div class="buttons">
+      <a class="btn" href="static/paper.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper
+      </a>
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6" /></svg>Code
+      </a>
+      <a class="btn alt" href="../tm-gnn/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5" /><circle cx="19" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M7 7l3.5 9 M17 7l-3.5 9 M7.5 6h9" /></svg>The model: TM-GNN
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Game ─────────────────────────────────────────────── -->
+  <section class="section wide" id="game">
+    <h2 class="script">Where will she forage next?</h2>
+    <p class="lead">Each round replays a real foraging trip by a Manx shearwater, up to the point where she leaves a feeding patch.
+      Guess which of four patches she feeds at next. You play against the <em>network</em>: it has never seen this bird,
+      only every other tracked trip, and it bets on the move other shearwaters made most often from the same patch.</p>
+
+    <div class="game">
+      <div class="map" id="game-map" role="img" aria-label="Map of the bird's trip so far and four candidate patches"></div>
+      <div class="game-panel">
+        <div class="scoreboard">
+          <div><b id="score-you">0</b><span>You</span></div>
+          <div><b id="score-net">0</b><span>The network</span></div>
+        </div>
+        <div class="round-meta"><span id="round-n"></span><span class="dots" id="round-dots"></span></div>
+        <p class="prompt" id="prompt">Loading tracks…</p>
+        <div class="choices" id="choices"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="game-foot">
+          <button id="game-next" hidden>Next round</button>
+          <button id="game-replay" class="ghost" hidden>Replay trip</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Seventy-seven birds, nine days</h3>
+    <p class="lead">One bird's trip is a path. Overlay every bird tracked at the same time and the paths start to share
+      patches. Below, birds from four colonies forage over 23–31 July 2011. Each dark line joins two patches the same bird
+      fed at one after the other, and it thickens every time another bird repeats the move.</p>
+
+    <div class="flock">
+      <div class="map" id="flock-map" role="img" aria-label="Animated map of 77 tracked shearwaters forming a foraging network"></div>
+      <div class="flock-side">
+        <div class="legend" id="flock-legend" style="justify-content:flex-start"></div>
+        <div class="counter">
+          <div><b id="fl-patches">0</b><span>patches used</span></div>
+          <div><b id="fl-links">0</b><span>links</span></div>
+          <div><b id="fl-shared">0</b><span>shared by colonies</span></div>
+        </div>
+        <p>Patches marked by more than one colony's birds are where the colonies overlap. Their birds never travel
+          together, but they end up feeding at the same places.</p>
+        <div class="shared-bar" id="flock-bars"></div>
+        <div class="scrub">
+          <button class="play" id="fl-play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" /></svg></button>
+          <input type="range" id="fl-t" min="0" max="1000" value="0" aria-label="Time" />
+          <output id="fl-time"></output>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Abstract ─────────────────────────────────────────── -->
+  <section class="section narrow">
+    <h2 class="script">Abstract</h2>
+    <p>
+      Over 90% of Britain and Ireland's seabirds are of conservation concern, and they are far less protected at sea than at
+      their colonies. Dynamic protection needs a predictive picture of how seabirds use the sea. Focusing on the Manx
+      shearwater (<i>Puffinus puffinus</i>), we build a temporal multiplex graph from 18 years of GPS tracking in the Celtic
+      Seas: 75 at-sea foraging patches and 7 colonies, linked by monthly foraging edges, chlorophyll similarity and geographic
+      proximity. We benchmark link prediction models, including a new temporal multiplex graph neural network (TM-GNN), which
+      is best overall (ROC-AUC 0.922, AP 0.881 on unseen sites). Removing patches, corridors and habitat quality in the model
+      shows a network that is globally robust but locally vulnerable to a few structurally critical patches, and that gains
+      about three times more connectivity from habitat improvement than it loses from equivalent degradation. Only 16% of
+      foraging patches fall inside existing marine protected areas.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div><b>2.5 M</b><span>GPS fixes</span></div>
+    <div><b>82</b><span>sites</span></div>
+    <div><b>158,079</b><span>foraging edges</span></div>
+    <div><b>72</b><span>monthly snapshots</span></div>
+    <div><b>16%</b><span>patches protected</span></div>
+  </section>
+
+  <!-- ── Species ──────────────────────────────────────────── -->
+  <section class="section wide" id="species">
+    <img class="deco deco-a" src="static/images/birds/flap.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Why Manx shearwaters</h2>
+    <div class="species">
+      <figure>
+        <img src="static/images/birds/photo.webp" alt="A Manx shearwater gliding low over grey sea, wings fully spread" loading="lazy" />
+      </figure>
+      <div>
+        <p class="lead" style="text-align:left;margin:0 0 1.4rem">Shearwaters breed in burrows on offshore islands and fly huge distances
+          to feed. Birds from different colonies converge on the same productive fronts, such as the Irish Sea Front, which
+          makes their foraging a shared, changing network rather than a set of separate home ranges.</p>
+        <ul class="facts">
+          <li><b>~80%</b><span>of the world population breeds in the UK, across about 50 colonies</span></li>
+          <li><b>102k</b><span>breeding pairs on Skomer Island alone</span></li>
+          <li><b>1,347 km</b><span>mean maximum foraging range from the colony</span></li>
+          <li><b>18 yrs</b><span>of GPS tracking from seven colonies, 2008–2025</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Data ─────────────────────────────────────────────── -->
+  <section class="section wide" id="data">
+    <img class="deco deco-b flip" src="static/images/birds/glide-dark.webp" alt="" aria-hidden="true" />
+    <h2 class="script">From tracks to a network</h2>
+    <p class="lead">A hidden Markov model labels every GPS fix as flying, resting or foraging. HDBSCAN groups the foraging fixes
+      into 75 patches, and each node gets five environmental covariates: depth, chlorophyll-a, phytoplankton carbon, salinity and
+      sea surface temperature.</p>
+
+    <div class="build">
+      <figure><div class="frame"><img src="static/images/fig/fixes.webp" alt="Map of foraging GPS fixes around Britain and Ireland" loading="lazy" /></div>
+        <figcaption><b><span class="step-n">1</span>Foraging fixes</b>202,678 fixes labelled as foraging</figcaption></figure>
+      <figure><div class="frame"><img src="static/images/fig/patches.webp" alt="Foraging fixes coloured by cluster with patch centroids" loading="lazy" /></div>
+        <figcaption><b><span class="step-n">2</span>Patches</b>HDBSCAN clusters, 75 centroids</figcaption></figure>
+      <figure><div class="frame map" id="build-net"></div>
+        <figcaption><b><span class="step-n">3</span>Network</b>sites linked when one bird uses both</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Explore the 72 monthly snapshots</h3>
+    <p class="lead">Tracking runs April to September, so the network is a sequence of monthly graphs with gaps. Click a month to
+      see its foraging edges on the map.</p>
+    <div class="explorer">
+      <div>
+        <div class="map" id="explore-map" role="img" aria-label="Foraging edges for the selected month"></div>
+        <div class="legend">
+          <span><i class="tri"></i>colony</span>
+          <span><i style="--c:#fff;border:1px solid var(--ink)"></i>foraging patch</span>
+          <span><i class="line" style="--c:var(--l-for)"></i>foraging edge</span>
+        </div>
+      </div>
+      <div>
+        <div class="chart-controls" style="justify-content:flex-start">
+          <button class="play" id="ex-play" aria-label="Play through months"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" /></svg></button>
+          <button id="ex-all" aria-pressed="false">All months</button>
+          <span class="lab" id="ex-label" style="margin-left:.4rem"></span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <div class="ramp">fewer edges <i></i> more</div>
+        <p class="explorer-note" id="ex-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Model ────────────────────────────────────────────── -->
+  <section class="section wide" id="model">
+    <h2 class="script">Predicting foraging links</h2>
+    <p class="lead">The question for the model: given the history of the network, which pairs of sites will birds link next
+      month, including sites it has never seen?</p>
+    <div class="model-card">
+      <div>
+        <h3>TM-GNN</h3>
+        <p>A graph neural network that first reads the static multiplex structure (foraging history, chlorophyll similarity,
+          proximity), then steps through the monthly snapshots with a GRU, and scores every pair of sites. It beats five
+          baselines on five of six metrics.</p>
+        <a class="btn" href="../tm-gnn/">How the architecture works →</a>
+      </div>
+      <div><div class="chart-controls" id="model-ctl"></div><div class="chart" id="model-chart"></div></div>
+    </div>
+  </section>
+
+  <!-- ── Resilience ───────────────────────────────────────── -->
+  <section class="section wide" id="resilience">
+    <img class="deco deco-c" src="static/images/birds/bank.webp" alt="" aria-hidden="true" />
+    <h2 class="script">How resilient is the network?</h2>
+    <p class="lead">With the trained model, we remove patches, remove corridors or shift habitat quality, and measure the change
+      in mean functional connectivity (MFC): the average predicted co-foraging probability across all 2,775 patch pairs.</p>
+
+    <div class="findings reveal">
+      <div><span class="k">Most critical patch</span><b>1.81%</b><span>MFC lost when patch 45 is removed. The average patch: 0.05%.</span></div>
+      <div><span class="k">Volume ≠ importance</span><b>#2, #3</b><span>patches 35 and 22 rank near the top with some of the lowest activity</span></div>
+      <div><span class="k">Strongest corridor</span><b>0.023%</b><span>no single corridor is a bottleneck: two orders of magnitude below patches</span></div>
+      <div><span class="k">Habitat asymmetry</span><b>≈ 3×</b><span>+1 SD in habitat quality adds ~2.0% MFC; −1 SD removes 0.4–0.8%</span></div>
+    </div>
+
+    <h3 class="sub">Experiment 1: removing one patch at a time</h3>
+    <p class="lead">Hover a patch on the map or in the ranking. Orange patches weaken the network when removed. For blue ones,
+      predicted connectivity goes up instead, and most of these are patches with little activity.</p>
+    <div class="exp1">
+      <div>
+        <div class="map" id="exp1-map"></div>
+        <div class="diverge">raises MFC <i></i> lowers MFC</div>
+      </div>
+      <div class="chart" id="exp1-rank"></div>
+    </div>
+
+    <div class="two-up" style="margin-top:3.4rem">
+      <div>
+        <p class="panel-h">Experiment 2: removing one corridor</p>
+        <div class="chart" id="exp2"></div>
+        <p class="caption">The 50 most persistent patch pairs. Persistence does not predict impact.</p>
+      </div>
+      <div>
+        <p class="panel-h">Experiment 3: shifting habitat quality</p>
+        <div class="chart-controls" id="exp3-ctl"></div>
+        <div class="chart" id="exp3"></div>
+        <p class="caption">Every patch shifted by the same number of standard deviations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Protection ───────────────────────────────────────── -->
+  <section class="section wide" id="protection">
+    <img class="deco deco-d flip" src="static/images/birds/soar.webp" alt="" aria-hidden="true" />
+    <h2 class="script">The protection gap</h2>
+    <p class="lead">Marine protected areas cluster along the coast. The offshore patches, including several of the most critical
+      ones, sit outside them.</p>
+    <div class="protect">
+      <div>
+        <div class="chart-controls">
+          <button data-show="mpa" aria-pressed="true">MPAs</button>
+          <button data-show="top" aria-pressed="true">Top 10 critical patches</button>
+        </div>
+        <div class="map" id="mpa-map"></div>
+        <div class="legend">
+          <span><i class="dash"></i>marine protected area</span>
+          <span><i style="--c:#2f8f6b"></i>inside</span>
+          <span><i style="--c:#fff;border:1.5px solid var(--loss)"></i>outside</span>
+          <span><i style="--c:transparent;border:1.5px solid var(--ink)"></i>top 10 critical</span>
+        </div>
+      </div>
+      <div class="cov">
+        <div class="row"><b>Foraging patches</b> <small>12 of 75</small><div class="bar"><i style="width:16%">16%</i><i>84% unprotected</i></div></div>
+        <div class="row"><b>Colonies</b> <small>3 of 7</small><div class="bar"><i style="width:42.9%">43%</i><i>57% unprotected</i></div></div>
+        <div class="row"><b>Raw foraging fixes</b> <small>50,684 of 235,923</small><div class="bar"><i style="width:21.5%">21.5%</i><i>78.5% unprotected</i></div></div>
+        <p class="callout" id="top-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Limits ───────────────────────────────────────────── -->
+  <section class="section narrow" id="next">
+    <img class="deco deco-e" src="static/images/birds/glide-dark.webp" alt="" aria-hidden="true" />
+    <h2 class="script">Limits and next steps</h2>
+    <ul class="toolkit">
+      <li><b>One species</b><span>extend to other seabirds and colonies to test whether the patterns hold</span></li>
+      <li><b>Static ecology layers</b><span>chlorophyll and proximity layers do not change in time yet</span></li>
+      <li><b>Calibration</b><span>scores are compressed below 0.3, and the model overfits after ~10 epochs</span></li>
+      <li><b>The gravity baseline</b><span>distance and site attributes alone score 0.912 on unseen sites: ecology or evaluation artefact?</span></li>
+      <li><b>Policy</b><span>mobile or larger MPAs have to work alongside fisheries in the same offshore waters</span></li>
+      <li><b>Uncertainty</b><span>add uncertainty to predicted edges and to the resilience estimates</span></li>
+    </ul>
+  </section>
+
+  <!-- ── Citation ─────────────────────────────────────────── -->
+  <section class="section narrow" id="bibtex">
+    <h2 class="script">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button">Copy</button>
+<pre><code>@techreport{yankov2026seabird,
+  title       = {Modelling Seabird Foraging Dynamics in the Celtic Seas
+                 Using Network-Based Machine Learning},
+  author      = {Yankov, Tedi and Schuetze, Sinclaire and Yeung, Wang Ngai
+                 and Guilford, Tim and Dong, Xiaowen},
+  institution = {University of Oxford},
+  type        = {Intelligent Earth CDT mini-project report},
+  year        = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer>
+    <img class="deco-foot" src="static/images/birds/standing.webp" alt="" aria-hidden="true" />
+    <p>GPS tracking data: Oxford Navigation Group, Department of Biology, University of Oxford.</p>
+    <p>MPA boundaries: JNCC (Open Government Licence v3.0) and data.gov.ie (CC BY 4.0). Coastline: Natural Earth.</p>
+    <p>Supported by the UKRI Intelligent Earth CDT (EP/Y030907/1).</p>
+    <p>Layout after the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="static/js/map.js"></script>
+  <script src="static/js/game.js"></script>
+  <script src="static/js/page.js"></script>
+</body>
+</html>
