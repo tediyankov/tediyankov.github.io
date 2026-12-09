@@ -39,8 +39,8 @@
 
     <p class="authors">
       <a href="../../index.html">Tedi Yankov</a>,
-      <span>Niki Amini-Naieni</span>,
-      <span>Oliver King</span>,
+      <a href="https://niki-amini-naieni.github.io/#research">Niki Amini-Naieni</a>,
+      <a href="https://www.ollyking.com/">Oliver King</a>,
       <a href="https://www.robots.ox.ac.uk/~az/">Andrew Zisserman</a>,
       <a href="https://www.caitnewport.com/">Cait Newport</a>
     </p>
@@ -86,12 +86,12 @@
     <p>
       Reliable individual re-identification (re-ID) is essential for ecological monitoring but is particularly
       difficult underwater. Re-ID pipelines combine detection or segmentation, a feature backbone and a learning
-      objective, yet the effect of these choices has not been evaluated end-to-end. We compare 120 pipeline
-      configurations, built from ten detection and segmentation inputs, four backbones and three objectives, on
-      37 individual Picasso triggerfish (<i>Rhinecanthus aculeatus</i>) filmed on the reef and in the lab, and repeat
-      the study on two further datasets with fewer shortcut cues. The best latency-constrained pipeline reaches an
-      open-set composite score of 0.962 at about 1&nbsp;ms per image on the lab + reef dataset. Backbone choice is the
-      dominant driver of performance on all three datasets.
+      objective, yet the effect of these choices has not been evaluated end-to-end. We compare 120 pipelines, built
+      from ten detection and segmentation inputs, four backbones and three objectives, on Picasso triggerfish
+      (<i>Rhinecanthus aculeatus</i>) across three datasets: lab + reef, wild, and a controlled set free of shortcut cues.
+      Scores near 0.96 on lab + reef drop to about 0.70 without those cues. RT-DETR + MegaDescriptor + triplet loss is
+      best on average (composite 0.79), and RT-DETR + MiewID reaches 0.77 at 1&nbsp;ms per image. Backbone choice
+      dominates on all three datasets.
     </p>
   </section>
 
@@ -106,7 +106,9 @@
   <section class="section wide">
     <img class="deco deco-why" src="static/images/fish/fish-07.webp" alt="" aria-hidden="true" />
     <h2 class="script">Why tracking is not enough</h2>
-    <p class="lead">Following one fish through hours of reef video, a tracker keeps losing it or swapping it for another.</p>
+    <p class="lead">Following one fish through hours of reef video, a tracker keeps losing it or swapping it for another.
+      Each failure splits its movement history into fragments, so we need to recognise the same fish across gaps the track
+      cannot bridge to recover complete paths for studying behaviours like navigation.</p>
 
     <div class="clips">
       <figure>
